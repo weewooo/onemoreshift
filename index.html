@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One More Shift — free single-player FPS for Windows</title>
+<meta name="description" content="A fast single-player FPS prototype where you grapple, wall-run and chain skillshots through an endless factory. Free, offline, Windows 10/11.">
+<meta name="theme-color" content="#090E10">
+<meta property="og:title" content="One More Shift">
+<meta property="og:description" content="Hook them in. Kick them out. One more shift. Free single-player FPS for Windows.">
+<meta property="og:url" content="https://onemoreshift.relicstech.site/">
+<meta property="og:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:video" content="https://onemoreshift.relicstech.site/assets/video/trailer-1080p.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<link rel="canonical" href="https://onemoreshift.relicstech.site/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-1200x630.jpg">
+<link rel="icon" href="assets/brand/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="preload" href="assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="top">
+  <a class="bar__brand" href="#top" aria-label="One More Shift, back to top">
+    <span class="chev" aria-hidden="true"></span>
+    <span>One More Shift</span>
+  </a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#briefing">Trailer</a>
+    <a href="#floor">The floor</a>
+    <a href="#payroll">Payroll</a>
+    <a href="#arsenal">Arsenal</a>
+    <a href="#controls">Controls</a>
+    <a class="bar__discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
+  </nav>
+  <a class="btn btn--small" href="#clock-in">Clock in <span class="btn__meta">v0.3.3</span></a>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/loop-hook-kick-poster.jpg" aria-hidden="true">
+    <source src="assets/video/loop-hook-kick-720p.webm" type="video/webm">
+    <source src="assets/video/loop-hook-kick.mp4" type="video/mp4">
+  </video>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__body">
+    <p class="eyebrow"><span class="eyebrow__ai">100% vibe-coded by Astra 6.3</span> Free single-player FPS · Windows</p>
+    <h1 class="hero__title" id="hero-title">
+      <span>One</span>
+      <span>More</span>
+      <span class="hero__title-accent">Shift</span>
+    </h1>
+    <p class="hero__tag">Hook them in. Kick them out.<br>No story, no cutscenes — just a factory that never closes, and a shooter that no human wrote.</p>
+    <div class="hero__actions">
+      <a class="btn" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.3/OneMoreShift-Setup.exe">
+        Download for Windows
+        <span class="btn__meta">385 MB</span>
+      </a>
+      <a class="btn btn--ghost btn--play" href="#briefing" data-play-trailer>Watch the trailer <span class="btn__meta">1:30</span></a>
+      <a class="btn btn--ghost btn--discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Join the Discord</a>
+    </div>
+    <ul class="stamps" aria-label="What this game is">
+      <li><b>Astra 6.3</b>wrote every line</li>
+      <li><b>0</b>lines of story</li>
+      <li><b>v0.3.3</b>updated as we go</li>
+    </ul>
+  </div>
+
+  <div class="hero__floor" aria-hidden="true">
+    <span class="floor-num">01</span>
+    <span class="chevrons">›››</span>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<!-- ============ BRIEFING / PROMO VIDEO ============ -->
+<section class="section briefing" id="briefing" aria-labelledby="briefing-title">
+  <div class="sign">
+    <span class="sign__num">01</span>
+    <div>
+      <p class="sign__label">Hall 01 · Briefing</p>
+      <h2 class="sign__title" id="briefing-title">Nobody wrote this by hand</h2>
+    </div>
+  </div>
+
+  <div class="briefing__grid">
+    <figure class="monitor" id="promo">
+      <div class="monitor__head">
+        <span class="monitor__led"></span>
+        <span>CH-01 · Official trailer</span>
+        <span class="monitor__right">1:30 · sound on</span>
+      </div>
+      <div class="monitor__screen">
+        <!-- main.js picks trailer-720p.mp4 on small screens / data saver, trailer-1080p.mp4 otherwise -->
+        <video id="trailer" preload="none" playsinline poster="assets/video/trailer-poster.jpg"
+               data-src-hd="assets/video/trailer-1080p.mp4" data-src-sd="assets/video/trailer-720p.mp4">
+          <source src="assets/video/trailer-1080p.mp4" type="video/mp4">
+        </video>
+        <button class="monitor__start" type="button" id="trailer-start" aria-label="Play the trailer, 1 minute 30, with sound">
+          <span class="monitor__bar"><span class="monitor__play" aria-hidden="true"><i></i><i></i></span><span class="monitor__status">Play trailer</span></span>
+          <span class="monitor__sub">1:30 · sound on · seven chapters below</span>
+          <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
+          <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+        </button>
+      </div>
+      <ol class="chapters" aria-label="Trailer chapters">
+        <li><button type="button" data-t="0"><b>0:00</b>One developer</button></li>
+        <li><button type="button" data-t="14"><b>0:14</b>Astra 6.3</button></li>
+        <li><button type="button" data-t="18"><b>0:18</b>Early vs now</button></li>
+        <li><button type="button" data-t="28"><b>0:28</b>Prompted, not programmed</button></li>
+        <li><button type="button" data-t="36"><b>0:36</b>Gameplay</button></li>
+        <li><button type="button" data-t="66"><b>1:06</b>100% playable</button></li>
+        <li><button type="button" data-t="78"><b>1:18</b>Play it yourself</button></li>
+      </ol>
+      <figcaption class="monitor__foot">
+        <a href="assets/video/trailer-1080p.mp4" download>Download trailer (MP4)</a>
+        <details class="credits">
+          <summary>Music &amp; sound credits</summary>
+          <p>Music: kulakovka (Pixabay).</p>
+          <ul>
+            <li>“Cinematic Boom Impact Warning” by EminYILDIRIM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/EminYILDIRIM/sounds/541600">source</a></li>
+            <li>“Risers - Horror Whooshes Tension Builder 1” by original_sound, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://freesound.org/people/original_sound/sounds/494981">source</a></li>
+            <li>“Keyboard Typing Sounds” by crz1990, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://freesound.org/people/crz1990/sounds/135872">source</a></li>
+            <li>“Suspense Whoosh/Transition” by tyops, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/tyops/sounds/275143">source</a></li>
+            <li>“Sword Hit Heavy” by EminYILDIRIM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/EminYILDIRIM/sounds/536104">source</a></li>
+          </ul>
+        </details>
+      </figcaption>
+    </figure>
+
+    <div class="briefing__copy">
+      <p class="lede">One More Shift was vibe-coded end to end by the AI model <strong>Astra 6.3</strong>. The code, the levels, the weapons, the menus, the scoring — all of it.</p>
+      <p>A person described the game in plain words and played the builds. Astra did the rest. What you download is a real, playable idea, not a tech demo — and it keeps changing as the feedback comes in.</p>
+      <dl class="specs specs--credits">
+        <div><dt>Code</dt><dd>Astra 6.3</dd></div>
+        <div><dt>Level design</dt><dd>Astra 6.3</dd></div>
+        <div><dt>Story</dt><dd>None. On purpose.</dd></div>
+        <div><dt>Playtesting</dt><dd>You</dd></div>
+      </dl>
+      <p class="fineprint">It's a prototype: expect bugs, rough edges and big changes between builds. Found one? Tell us on <a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a> or <a href="https://github.com/weewooo/one-more-shift/issues">GitHub</a> — it goes straight into the next shift.</p>
+    </div>
+  </div>
+
+  <div class="buildlog">
+    <p class="buildlog__label">Build log</p>
+    <ol class="buildlog__list">
+      <li><span class="buildlog__v">0.3.0</span><span>First playable push</span></li>
+      <li><span class="buildlog__v">0.3.1</span><span>Installer + Start menu entry</span></li>
+      <li><span class="buildlog__v">0.3.2</span><span>New logo, grip and route fixes</span></li>
+      <li class="is-now"><span class="buildlog__v">0.3.3</span><span>Public source, scanned installer</span></li>
+      <li class="is-next"><span class="buildlog__v">next</span><span>Whatever your feedback says — <a href="https://discord.gg/uGYAzs5kNr" rel="noopener">say it on Discord</a></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ THE FLOOR: MECHANICS ============ -->
+<section class="section floor" id="floor" aria-labelledby="floor-title">
+  <div class="sign">
+    <span class="sign__num">02</span>
+    <div>
+      <p class="sign__label">Hall 02 · The floor</p>
+      <h2 class="sign__title" id="floor-title">Never stop moving</h2>
+    </div>
+  </div>
+  <p class="section__intro">No plot to follow. You start in the depot, the route builds itself from 40 room variants, and it ends when you do. Swing up to the gallery, take the alley through the city, or follow the forest path.</p>
+
+  <ol class="moves">
+    <li class="move">
+      <div class="move__media">
+        <video muted loop playsinline preload="none" poster="assets/video/loop-grapple-city-poster.jpg" data-autoplay>
+          <source src="assets/video/loop-grapple-city-720p.webm" type="video/webm">
+          <source src="assets/video/loop-grapple-city.mp4" type="video/mp4">
+        </video>
+        <span class="move__key" aria-hidden="true">Q</span>
+      </div>
+      <div class="move__text">
+        <p class="move__step">Step 1</p>
+        <h3>Swing</h3>
+        <p>Aim at any solid surface and hold Q. Let go to keep the momentum. Slide out of a sprint, double-jump, run along the wall and climb whatever edge you can reach.</p>
+      </div>
+    </li>
+    <li class="move">
+      <div class="move__media">
+        <video muted loop playsinline preload="none" poster="assets/video/loop-hook-kick-poster.jpg" data-autoplay>
+          <source src="assets/video/loop-hook-kick-720p.webm" type="video/webm">
+          <source src="assets/video/loop-hook-kick.mp4" type="video/mp4">
+        </video>
+        <span class="move__key" aria-hidden="true">F</span>
+      </div>
+      <div class="move__text">
+        <p class="move__step">Step 2</p>
+        <h3>Reel and kick</h3>
+        <p>Hook an enemy instead and they come to you. Look at a trap and kick. Spikes, fuse boxes, scrap rollers and the hydraulic press all pay out — red barrels go off when they hit something hard.</p>
+      </div>
+    </li>
+    <li class="move">
+      <div class="move__media">
+        <video muted loop playsinline preload="none" poster="assets/video/loop-garage-firefight-poster.jpg" data-autoplay>
+          <source src="assets/video/loop-garage-firefight-720p.webm" type="video/webm">
+          <source src="assets/video/loop-garage-firefight.mp4" type="video/mp4">
+        </video>
+        <span class="move__key" aria-hidden="true">×8</span>
+      </div>
+      <div class="move__text">
+        <p class="move__step">Step 3</p>
+        <h3>Chain it</h3>
+        <p>Every skillshot multiplies, then bumps the multiplier. Repeat the same trick and it pays less, switch styles and it pays more. Four seconds without a kill and it all drains back to ×1.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="ticker" aria-label="Some of the skillshots in the game">
+    <div class="ticker__track">
+      <span>Reel and Deal</span><span>Spike Dinner</span><span>Brick Hello</span><span>Pull, Kick, Crush</span><span>Air Mail</span><span>Wall Dancer</span><span>Pane Crasher</span><span>Hung Out To Dry</span><span>Clockwork</span><span>Meat Grinder</span><span>Domino</span><span>Yard Sale</span><span>Special Delivery</span><span>Gravity Check</span><span>Final Word</span><span>Skeet</span>
+    </div>
+    <div class="ticker__track" aria-hidden="true">
+      <span>Reel and Deal</span><span>Spike Dinner</span><span>Brick Hello</span><span>Pull, Kick, Crush</span><span>Air Mail</span><span>Wall Dancer</span><span>Pane Crasher</span><span>Hung Out To Dry</span><span>Clockwork</span><span>Meat Grinder</span><span>Domino</span><span>Yard Sale</span><span>Special Delivery</span><span>Gravity Check</span><span>Final Word</span><span>Skeet</span>
+    </div>
+  </div>
+  <p class="ticker__note">48 skillshots to find. Pause › Skillshots lists the ones you've discovered.</p>
+</section>
+
+<!-- ============ PAYROLL: TRAP SCORING ============ -->
+<section class="section payroll" id="payroll" aria-labelledby="payroll-title">
+  <div class="sign">
+    <span class="sign__num">03</span>
+    <div>
+      <p class="sign__label">Hall 03 · Payroll</p>
+      <h2 class="sign__title" id="payroll-title">Overtime pays</h2>
+    </div>
+  </div>
+
+  <div class="payroll__grid">
+    <div class="slip">
+      <div class="slip__head">
+        <span>Pay slip · Environmental kills</span>
+        <span>Base points</span>
+      </div>
+      <table class="slip__table">
+        <thead>
+          <tr><th scope="col">Trap</th><th scope="col">Hit</th><th scope="col">Pull</th><th scope="col">Kick</th><th scope="col" class="is-hot">Pull + kick</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Industrial tines</th><td>60</td><td>90</td><td>100</td><td class="is-hot">340</td></tr>
+          <tr><th scope="row">Fuse box</th><td>100</td><td>145</td><td>145</td><td class="is-hot">360</td></tr>
+          <tr><th scope="row">Scrap rollers</th><td>95</td><td>155</td><td>155</td><td class="is-hot">380</td></tr>
+          <tr><th scope="row">Hydraulic press</th><td>110</td><td>155</td><td>155</td><td class="is-hot">400</td></tr>
+        </tbody>
+      </table>
+      <p class="slip__foot">A second kill within 1.5 s adds 25 %. Three in 2.5 s add 50 %. The same trap within 8 s pays 60 %, then 36 %, then 25 %.</p>
+    </div>
+
+    <div class="mult">
+      <p class="mult__label">Push multiplier</p>
+      <p class="mult__val"><span id="mult-val">×1.0</span></p>
+      <div class="mult__gauge" aria-hidden="true"><i id="mult-bar"></i></div>
+      <ul class="mult__rules">
+        <li><b>+0.1</b> after every award</li>
+        <li><b>+0.5</b> for every new hall reached</li>
+        <li><b>×8</b> is the ceiling</li>
+        <li><b>4 s</b> without a kill and it drains to ×1</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODES ============ -->
+<section class="section modes" id="modes" aria-labelledby="modes-title">
+  <div class="sign">
+    <span class="sign__num">04</span>
+    <div>
+      <p class="sign__label">Hall 04 · Shift roster</p>
+      <h2 class="sign__title" id="modes-title">Pick your shift</h2>
+    </div>
+  </div>
+
+  <ul class="roster">
+    <li>
+      <span class="roster__code">PSH</span>
+      <h3>Push</h3>
+      <p>A fresh route every run. Survive as many halls as you can, take the fork that suits you, skip fights if you want.</p>
+      <span class="roster__tag">Main mode</span>
+    </li>
+    <li>
+      <span class="roster__code">DLY</span>
+      <h3>Daily Push</h3>
+      <p>One route per calendar day, the same for everyone. Run it again and again and beat your own board.</p>
+      <span class="roster__tag">Standard difficulty</span>
+    </li>
+    <li>
+      <span class="roster__code">ARN</span>
+      <h3>Arena</h3>
+      <p>Hold one room, wave after wave. Between waves pick one of three upgrades that last for that run only.</p>
+      <span class="roster__tag roster__tag--lock">Unlocks at Hall 5</span>
+    </li>
+    <li>
+      <span class="roster__code">TRN</span>
+      <h3>Training</h3>
+      <p>Eight standing, jumping and strafing targets and a wall-run lane. F6 reshuffles them.</p>
+      <span class="roster__tag">No pressure</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ ARSENAL ============ -->
+<section class="section arsenal" id="arsenal" aria-labelledby="arsenal-title">
+  <div class="sign">
+    <span class="sign__num">05</span>
+    <div>
+      <p class="sign__label">Hall 05 · Weapon bench</p>
+      <h2 class="sign__title" id="arsenal-title">Five tools. Two hands.</h2>
+    </div>
+  </div>
+
+  <div class="arsenal__grid">
+    <figure class="arsenal__shot">
+      <img src="assets/img/08-weapon-bench-960.jpg" srcset="assets/img/08-weapon-bench-960.jpg 960w, assets/img/08-weapon-bench.jpg 1920w" sizes="(min-width: 900px) 55vw, 100vw" alt="The weapon bench with an assault rifle and muzzle attachments" loading="lazy">
+      <figcaption>Two mount slots per weapon. Unlock parts by finishing the bench's tasks.</figcaption>
+    </figure>
+
+    <table class="rack">
+      <caption class="sr">Weapon stats from the game files</caption>
+      <thead><tr><th scope="col">Weapon</th><th scope="col">Dmg</th><th scope="col">Mag</th><th scope="col">RPM</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Revolver</th><td>55</td><td>6</td><td><span class="meter" style="--v:.13"></span>109</td></tr>
+        <tr><th scope="row">SMG</th><td>20</td><td>30</td><td><span class="meter" style="--v:1"></span>870</td></tr>
+        <tr><th scope="row">Assault rifle</th><td>28</td><td>30</td><td><span class="meter" style="--v:.75"></span>650</td></tr>
+        <tr><th scope="row">Pump shotgun</th><td>17×10</td><td>4</td><td><span class="meter" style="--v:.08"></span>71</td></tr>
+        <tr><th scope="row">Sniper rifle</th><td>102</td><td>5</td><td><span class="meter" style="--v:.06"></span>48</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="arsenal__note">Carry two. Grab an AR, SMG or pump off the floor mid-run with G. One grenade every 12 seconds, and a dodge roll on V that reloads as you tumble.</p>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="sign">
+    <span class="sign__num">06</span>
+    <div>
+      <p class="sign__label">Hall 06 · Security footage</p>
+      <h2 class="sign__title" id="gallery-title">From the floor</h2>
+    </div>
+  </div>
+
+  <div class="shots">
+    <a class="shot shot--wide" href="assets/img/06-takedown.jpg"><img src="assets/img/06-takedown-960.jpg" alt="A takedown in a factory hall" loading="lazy"><span>Takedown</span></a>
+    <a class="shot" href="assets/img/05-city-gallery.jpg"><img src="assets/img/05-city-gallery-960.jpg" alt="Stairs up to the gallery overlooking the city" loading="lazy"><span>City side</span></a>
+    <a class="shot" href="assets/img/03-firefight-garage.jpg"><img src="assets/img/03-firefight-garage-960.jpg" alt="Firefight between delivery vans in the garage" loading="lazy"><span>Garage</span></a>
+    <a class="shot" href="assets/img/04-combat-hall.jpg"><img src="assets/img/04-combat-hall-960.jpg" alt="A large combat hall" loading="lazy"><span>Combat hall</span></a>
+    <a class="shot" href="assets/img/07-training-wall-run.jpg"><img src="assets/img/07-training-wall-run-960.jpg" alt="Training range with the wall-run lane and targets" loading="lazy"><span>Training</span></a>
+    <a class="shot shot--left" href="assets/img/01-title-screen.jpg"><img src="assets/img/01-title-screen-960.jpg" alt="The title screen in the depot" loading="lazy"><span>Title</span></a>
+    <a class="shot shot--wide" href="assets/img/09-loadout.jpg"><img src="assets/img/09-loadout-960.jpg" alt="The loadout screen" loading="lazy"><span>Loadout</span></a>
+  </div>
+</section>
+
+<!-- ============ CONTROLS ============ -->
+<section class="section controls" id="controls" aria-labelledby="controls-title">
+  <div class="sign">
+    <span class="sign__num">07</span>
+    <div>
+      <p class="sign__label">Hall 07 · Safety card</p>
+      <h2 class="sign__title" id="controls-title">Controls</h2>
+    </div>
+  </div>
+
+  <div class="keys">
+    <div class="keyrow"><span class="kbd-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Move</span><span class="pad">Left stick</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd class="wide">Shift</kbd></span><span>Sprint</span><span class="pad">L3</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd>Ctrl</kbd><kbd>C</kbd></span><span>Slide at speed</span><span class="pad">B</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd class="wide">Space</kbd></span><span>Jump, double jump, wall jump</span><span class="pad">A</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd class="hot">Q</kbd></span><span>Hook — swing or pull an enemy</span><span class="pad">LB</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd class="hot">F</kbd></span><span>Kick</span><span class="pad">RB</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd>V</kbd></span><span>Dodge roll + instant reload</span><span class="pad">R3</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd>E</kbd></span><span>Grenade</span><span class="pad">D-pad up</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd>R</kbd></span><span>Reload</span><span class="pad">X</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd>G</kbd></span><span>Pick up weapon</span><span class="pad">D-pad down</span></div>
+  </div>
+  <p class="controls__note">Every action can be rebound under Options › Controls — two keyboard/mouse slots and one controller slot each.</p>
+</section>
+
+<!-- ============ CLOCK IN: DOWNLOAD ============ -->
+<section class="section clockin" id="clock-in" aria-labelledby="clockin-title">
+  <div class="timecard">
+    <div class="timecard__punch" aria-hidden="true">
+      <span>IN</span>
+    </div>
+    <div class="timecard__body">
+      <p class="sign__label">Time card · Build 0.3.3</p>
+      <h2 class="timecard__title" id="clockin-title">Clock in</h2>
+      <p class="timecard__lede">One installer, no account, no launcher, no story to sit through. Runs fully offline. New builds land here as they ship.</p>
+
+      <a class="btn btn--big" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.3/OneMoreShift-Setup.exe">
+        Download OneMoreShift-Setup.exe
+        <span class="btn__meta">Windows · 385 MB</span>
+      </a>
+
+      <dl class="timecard__rows">
+        <div><dt>System</dt><dd>Windows 10 or 11 (64-bit), GPU with Vulkan or DirectX 12</dd></div>
+        <div><dt>Signed</dt><dd>No — SmartScreen may warn. Choose <em>More info › Run anyway</em>.</dd></div>
+        <div><dt>Scan</dt><dd><a href="https://www.virustotal.com/gui/file/97363c8513f01564ae9eb10a037a13c1772a847decaa1fb11c36dabaacbcff1c">VirusTotal: 62 of 63 clean</a> (the one hit is a common false positive on unsigned installers)</dd></div>
+        <div><dt>SHA-256</dt><dd><code class="hash">97363c8513f01564ae9eb10a037a13c1772a847decaa1fb11c36dabaacbcff1c</code> <button class="copy" type="button" data-copy="97363c8513f01564ae9eb10a037a13c1772a847decaa1fb11c36dabaacbcff1c">Copy</button></dd></div>
+        <div><dt>Community</dt><dd><a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a> — new builds, patch notes, bug reports and playtest chat</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/weewooo/one-more-shift">Full code on GitHub</a> · <a href="https://github.com/weewooo/one-more-shift/issues">Report a bug</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="hazard hazard--thin" aria-hidden="true"></div>
+  <div class="foot__inner">
+    <p class="foot__mark"><span class="chev" aria-hidden="true"></span>One More Shift</p>
+    <p>Fully vibe-coded by Astra 6.3 — a playable prototype that gets updated as we go. Made with Godot. Type set in Barlow (SIL OFL).</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="https://github.com/weewooo/one-more-shift/blob/main/source/ASSET_LICENSES.md">Credits &amp; licences</a>
+      <a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
+      <a href="https://github.com/weewooo/one-more-shift/issues">Feedback</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+  <img alt="">
+</dialog>
+
+<script src="main.js" defer></script>
+</body>
+</html>
