@@ -18,8 +18,7 @@
 <meta name="twitter:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-1200x630.jpg">
 <link rel="icon" href="assets/brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
-<link rel="preload" href="assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=bench1">
 </head>
 <body>
 
@@ -30,9 +29,10 @@
     <span class="chev" aria-hidden="true"></span>
     <span>One More Shift</span>
   </a>
-  <button class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+  <button hidden class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
   <nav id="sections" class="bar__nav" aria-label="Sections">
     <a href="#briefing">Kiln 09</a>
+    <a href="#floor">Movement</a>
     <a href="#gallery">Gallery</a>
     <a href="#modes">Modes</a>
     <a href="#arsenal">Arsenal</a>
@@ -46,8 +46,11 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
-  <video class="hero__image" poster="assets/kiln.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
-  <button class="motion" type="button" aria-label="Play background video" hidden>▶</button>
+  <video class="hero__image" autoplay poster="assets/kiln.webp?v=2" muted playsinline loop preload="auto" aria-hidden="true">
+    <source media="(max-width: 760px) and (prefers-reduced-motion: no-preference)" src="assets/kiln-mobile.mp4" type="video/mp4">
+    <source media="(prefers-reduced-motion: no-preference)" src="assets/kiln.mp4?v=2" type="video/mp4">
+  </video>
+  <button class="motion" type="button" aria-label="Play background video">▶ Play</button>
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="hero__body">
@@ -139,57 +142,68 @@
   <ol class="moves">
     <li class="move">
       <div class="move__media">
-        <img src="assets/img/05-city-gallery-960.jpg" srcset="assets/img/05-city-gallery-960.jpg 960w, assets/img/05-city-gallery.jpg 1920w" sizes="(min-width: 861px) 50vw, 100vw" width="1920" height="1080" alt="The elevated route above the city" loading="lazy">
+        <video muted playsinline loop preload="none" data-src="assets/video/swing.mp4" poster="assets/video/swing.webp" aria-label="A grapple catches the overhead beam and carries the player above the yard"></video>
         <span class="move__key" aria-hidden="true">Q</span>
+        <button class="motion" type="button" aria-label="Play clip">▶</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 1</p>
         <h3>Swing</h3>
-        <p>Aim at any solid surface and hold Q. Let go to keep the momentum. Slide out of a sprint, double-jump, run along the wall and climb whatever edge you can reach.</p>
+        <p>Sprint, jump and aim above you. Hold Q to catch the beam. Release as you swing forward to carry your speed across the yard.</p>
       </div>
     </li>
     <li class="move">
       <div class="move__media">
-        <img src="assets/img/02-hook-and-kick-960.jpg" srcset="assets/img/02-hook-and-kick-960.jpg 960w, assets/img/02-hook-and-kick.jpg 1920w" sizes="(min-width: 861px) 50vw, 100vw" width="1920" height="1080" alt="A guard pulled off balance at close range" loading="lazy">
-        <span class="move__key" aria-hidden="true">F</span>
+        <video muted playsinline loop preload="none" data-src="assets/video/kick.mp4" poster="assets/video/kick.webp" aria-label="A guard is pulled across the yard and kicked back"></video>
+        <span class="move__key" aria-hidden="true">Q + F</span>
+        <button class="motion" type="button" aria-label="Play clip">▶</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 2</p>
         <h3>Reel and kick</h3>
-        <p>Pull a guard close and kick them into the spikes. For a trickier finish, knock them under a hanging load and shoot the latch.</p>
+        <p>Hook a guard with Q. Hit F just as they reach you to send them flying back across the yard.</p>
       </div>
     </li>
     <li class="move">
-      <div class="move__media">
-        <img src="assets/img/03-firefight-garage-960.jpg" srcset="assets/img/03-firefight-garage-960.jpg 960w, assets/img/03-firefight-garage.jpg 1920w" sizes="(min-width: 861px) 50vw, 100vw" width="1920" height="1080" alt="A firefight in the garage" loading="lazy">
-        <span class="move__key" aria-hidden="true">×8</span>
+      <div class="chain">
+        <p class="move__step">Push simulator</p>
+        <output id="combo">×1.0</output>
+        <div class="timer"><i></i></div>
+        <p id="combo-state">Score a skillshot to start.</p>
+        <button id="award">Skillshot +0.1</button>
+        <button id="hall">New hall +0.5</button>
+        <button id="clear">Reset</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 3</p>
         <h3>Chain it</h3>
-        <p>Every skillshot multiplies, then bumps the multiplier. Repeat the same trick and it pays less, switch styles and it pays more. Four seconds without a kill and it all drains back to ×1.</p>
+        <p>Try two skillshots, then enter a new hall. Your multiplier climbs to ×1.7. Keep scoring to reach ×8. After four seconds without a kill, the multiplier drains back to ×1.</p>
       </div>
     </li>
   </ol>
 
-  <ul class="ticker" aria-label="Some of the skillshots in the game">
-    <li>Reel and Deal</li>
-    <li>Spike Dinner</li>
-    <li>Brick Hello</li>
-    <li>Pull, Kick, Crush</li>
-    <li>Air Mail</li>
-    <li>Wall Dancer</li>
-    <li>Pane Crasher</li>
-    <li>Hung Out To Dry</li>
-    <li>Clockwork</li>
-    <li>Spike Relay</li>
-    <li>Hot Current</li>
-    <li>Switchback</li>
-    <li>Special Delivery</li>
-    <li>Gravity Check</li>
-    <li>Final Word</li>
-    <li>Skeet</li>
+  <h3 class="combo-title">Pick a skillshot</h3>
+  <ul class="ticker" aria-label="Skillshot instructions">
+    <li><button data-points="80" data-steps="Q · Pull a guard|Shoot before they land" aria-controls="recipe">Reel and Deal</button></li>
+    <li><button data-points="100" data-steps="Line up the spikes|F · Kick the guard into them" aria-controls="recipe">Spike Dinner</button></li>
+    <li><button data-points="70" data-steps="Back a guard against a wall|F · Kick them into it" aria-controls="recipe">Brick Hello</button></li>
+    <li><button data-points="380" data-steps="Q · Pull|Aim at scrap rollers|F · Kick into the rollers" aria-controls="recipe">Pull, Kick, Crush</button></li>
+    <li><button data-points="330" data-steps="Q · Pull|Face a spinning fan|F · Kick into the blades" aria-controls="recipe">Air Mail</button></li>
+    <li><button data-points="60" data-steps="Start a wall run|Shoot or kick for a kill while running" aria-controls="recipe">Wall Dancer</button></li>
+    <li><button data-points="100" data-steps="Jump through glass|Get a direct kill mid-jump" aria-controls="recipe">Pane Crasher</button></li>
+    <li><button data-points="90" data-steps="Line up a crane hook|Launch a guard onto it" aria-controls="recipe">Hung Out To Dry</button></li>
+    <li><button data-points="170" data-steps="Watch the hydraulic press|Send a guard under it as it closes" aria-controls="recipe">Clockwork</button></li>
+    <li><button data-points="450" data-steps="Line up two guards and spikes|Launch the first into the second|Impale the second" aria-controls="recipe">Spike Relay</button></li>
+    <li><button data-points="335" data-steps="Line up a steam jet|Trigger the jet|Blast a guard into live electricity" aria-controls="recipe">Hot Current</button></li>
+    <li><button data-points="490" data-steps="Q · Pull|F · Kick away|Q · Pull back into a trap before landing" aria-controls="recipe">Switchback</button></li>
+    <li><button data-points="110" data-steps="Face a red barrel|F · Kick it at the group|Kill with the blast" aria-controls="recipe">Special Delivery</button></li>
+    <li><button data-points="80" data-steps="Find an open ledge|Knock a guard into the void" aria-controls="recipe">Gravity Check</button></li>
+    <li><button data-points="40" data-steps="Leave one round in the magazine|Use it for the killing shot" aria-controls="recipe">Final Word</button></li>
+    <li><button data-points="70" data-steps="Launch a guard|Land a fatal headshot in midair" aria-controls="recipe">Skeet</button></li>
   </ul>
+  <div id="recipe" aria-live="polite">
+    <h3></h3><strong></strong><ol></ol>
+  </div>
   <p class="ticker__note">72 skillshots to find. Open Pause › Skillshots to see what you've discovered and what's still locked.</p>
 </section>
 
@@ -305,32 +319,54 @@
     <span class="sign__num">05</span>
     <div>
       <p class="sign__label">Hall 05 · Weapon bench</p>
-      <h2 class="sign__title" id="arsenal-title">Eight bench weapons. Pick two.</h2>
+      <h2 class="sign__title" id="arsenal-title">Weapon bench</h2>
     </div>
   </div>
 
+  <p class="section__intro">Choose a weapon, drag to rotate and try two attachments in different slots. All parts are unlocked in this preview.</p>
   <div class="arsenal__grid">
-    <figure class="arsenal__shot">
-      <img src="assets/img/08-weapon-bench-960.jpg" srcset="assets/img/08-weapon-bench-960.jpg 960w, assets/img/08-weapon-bench.jpg 1920w" sizes="(min-width: 900px) 55vw, 100vw" alt="The weapon bench in build 0.3.3, with an assault rifle and muzzle attachments" loading="lazy">
-      <figcaption>Fit up to two parts in different slots. Complete workbench tasks or earn solo mastery rewards at 5, 15 and 30 kills with each weapon.</figcaption>
-    </figure>
+    <div class="bench">
+      <div class="bench__top">
+        <div aria-live="polite"><p class="move__step" id="weapon-type"></p><h3 id="weapon-name">Harrow AR-7</h3></div>
+        <button aria-label="Previous weapon" id="prev">‹</button>
+        <button aria-label="Next weapon" id="next">›</button>
+      </div>
+      <canvas width="1024" height="512" tabindex="0" role="slider" aria-label="Weapon rotation" aria-valuemin="0" aria-valuemax="355" aria-valuenow="0" aria-describedby="rotate-help"></canvas>
+      <div class="bench__tools">
+        <button id="reset-view">↺ Reset</button>
+        <span id="rotate-help">Drag or use ← → to rotate</span>
+        <output id="angle">000°</output>
+      </div>
+      <dl class="bench__stats">
+        <div><dt>Damage</dt><dd></dd></div>
+        <div><dt>Magazine</dt><dd></dd></div>
+        <div><dt>RPM</dt><dd></dd></div>
+      </dl>
+    </div>
 
     <table class="rack">
       <caption class="sr">Weapon stats from the game files</caption>
       <thead><tr><th scope="col">Weapon</th><th scope="col">Dmg</th><th scope="col">Mag</th><th scope="col">RPM</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Revolver</th><td>55</td><td>6</td><td><span class="meter" style="--v:.13"></span>109</td></tr>
-        <tr><th scope="row">SMG</th><td>20</td><td>30</td><td><span class="meter" style="--v:1"></span>870</td></tr>
-        <tr><th scope="row">Assault rifle</th><td>28</td><td>30</td><td><span class="meter" style="--v:.75"></span>650</td></tr>
-        <tr><th scope="row">Pump shotgun</th><td>17×10</td><td>4</td><td><span class="meter" style="--v:.08"></span>71</td></tr>
-        <tr><th scope="row">Sniper rifle</th><td>102</td><td>5</td><td><span class="meter" style="--v:.06"></span>48</td></tr>
-        <tr><th scope="row">Burst carbine</th><td>36</td><td>24</td><td><span class="meter" style="--v:.92"></span>800*</td></tr>
-        <tr><th scope="row">Marksman rifle</th><td>67</td><td>12</td><td><span class="meter" style="--v:.26"></span>222</td></tr>
-        <tr><th scope="row">Heavy automatic</th><td>33</td><td>60</td><td><span class="meter" style="--v:.62"></span>536</td></tr>
+        <tr data-id="revolver" data-model="Marshal .44"><th scope="row"><button>Revolver</button></th><td>55</td><td>6</td><td><span class="meter" style="--v:.13"></span>109</td></tr>
+        <tr data-id="smg" data-model="Wasp S9"><th scope="row"><button>SMG</button></th><td>20</td><td>30</td><td><span class="meter" style="--v:1"></span>870</td></tr>
+        <tr data-id="ar" data-model="Harrow AR-7"><th scope="row"><button>Assault rifle</button></th><td>28</td><td>30</td><td><span class="meter" style="--v:.75"></span>650</td></tr>
+        <tr data-id="pump" data-model="Bulwark 12"><th scope="row"><button>Pump shotgun</button></th><td>17×10</td><td>4</td><td><span class="meter" style="--v:.08"></span>71</td></tr>
+        <tr data-id="sniper" data-model="Longwatch LR"><th scope="row"><button>Sniper rifle</button></th><td>102</td><td>5</td><td><span class="meter" style="--v:.06"></span>48</td></tr>
+        <tr data-id="carbine" data-model="Kestrel C3"><th scope="row"><button>Burst carbine</button></th><td>36</td><td>24</td><td><span class="meter" style="--v:.92"></span>800*</td></tr>
+        <tr data-id="dmr" data-model="Sable D6"><th scope="row"><button>Marksman rifle</button></th><td>67</td><td>12</td><td><span class="meter" style="--v:.26"></span>222</td></tr>
+        <tr data-id="lmg" data-model="Forge H60"><th scope="row"><button>Heavy automatic</button></th><td>33</td><td>60</td><td><span class="meter" style="--v:.62"></span>536</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="arsenal__note">*The carbine fires three shots at this rate, then pauses between bursts. Carry two. Grab an AR, SMG or pump off the floor mid-run with G. Throw a grenade every 12 seconds. Roll with V to reload from reserve.</p>
+  <div class="fittings">
+    <div class="parts"><div class="parts-head"><h3>Attachments</h3><span id="capacity"></span><button id="stock">Remove all</button></div>
+      <div id="slots"></div>
+      <p role="status" id="part-info"></p>
+    </div>
+    <div class="performance"><h3>Performance</h3><dl id="values"></dl></div>
+  </div>
+  <p class="arsenal__note">*The carbine fires three shots at this rate, then pauses between bursts. Grab an AR, SMG or pump off the floor mid-run with G. Throw a grenade every 12 seconds. Roll with V to reload from reserve.</p>
   <p class="arsenal__note"><strong>Zombie exclusives</strong> · Rivet Arc can strike a second zombie. Furnace 8 can set a target on fire. Overclock your equipped weapon at the Foundry forge for 2,500 points, then 5,000 more for tier 2.</p>
 </section>
 
@@ -441,11 +477,18 @@
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox">
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
   <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
   <img alt="">
+  <div class="gallery-controls">
+    <button aria-label="Previous screenshot">‹</button>
+    <span aria-live="polite"></span>
+    <button aria-label="Next screenshot">›</button>
+  </div>
 </dialog>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=bench1" defer></script>
+<script src="catalog.js" defer></script>
+<script src="bench.js" defer></script>
 </body>
 </html>

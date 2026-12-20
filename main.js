@@ -8,39 +8,80 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ----- Payroll multiplier: climbs while in view, drains when you look away -----
-  const mult = document.getElementById("mult-val");
-  const multBar = document.getElementById("mult-bar");
-  if (mult) {
-    let m = 1, timer = null;
-    const draw = () => { mult.textContent = `×${m.toFixed(1)}`; multBar.style.width = `${((m - 1) / 7) * 100}%`; };
-    const run = () => {
-      clearInterval(timer);
-      timer = setInterval(() => {
-        m = Math.min(8, m + (Math.random() < 0.25 ? 0.5 : 0.1));
-        draw();
-        if (m >= 8) clearInterval(timer);
-      }, 260);
-    };
-    const drain = () => { clearInterval(timer); m = 1; draw(); };
-    if (reduce) { m = 8; draw(); }
-    else new IntersectionObserver(([e]) => (e.isIntersecting ? run() : drain()), { threshold: 0.5 })
-      .observe(mult.closest(".mult"));
+  const box = document.querySelector("#lightbox");
+  const shots = [...document.querySelectorAll(".shot, .monitor__screen")];
+  const controls = box.querySelector(".gallery-controls");
+  let current = 0;
+  function show(index) {
+    current = (index + shots.length) % shots.length;
+    const link = shots[current];
+    const image = box.querySelector("img");
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    controls.querySelector("span").textContent = (current + 1) + " / " + shots.length + "   ·   " + image.alt;
   }
-
-  // ----- Gallery lightbox -----
-  const box = document.getElementById("lightbox");
-  const boxImg = box?.querySelector("img");
-  document.querySelectorAll(".shot, .monitor__screen").forEach((a) => {
-    a.addEventListener("click", (ev) => {
-      if (!box?.showModal) return;
-      ev.preventDefault();
-      boxImg.src = a.href;
-      boxImg.alt = a.querySelector("img").alt;
-      box.showModal();
-    });
+  shots.forEach((link, index) => link.onclick = event => {
+    if (!box.showModal || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    show(index);
+    box.showModal();
   });
-  box?.addEventListener("click", (ev) => { if (ev.target === box) box.close(); });
+  controls.firstElementChild.onclick = () => show(current - 1);
+  controls.lastElementChild.onclick = () => show(current + 1);
+  box.onkeydown = e => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  };
+  box.onclick = e => { if (e.target === box) box.close(); };
+
+  const recipe = document.querySelector("#recipe");
+  const skills = [...document.querySelectorAll(".ticker button")];
+  function choose(button) {
+    skills.forEach(b => b.setAttribute("aria-pressed", b === button));
+    recipe.querySelector("h3").textContent = button.textContent;
+    recipe.querySelector("strong").textContent = button.dataset.points + " base points";
+    recipe.querySelector("ol").replaceChildren(...button.dataset.steps.split("|").map(step => {
+      const item = document.createElement("li");
+      item.textContent = step;
+      return item;
+    }));
+  }
+  skills.forEach(button => button.onclick = () => {
+    choose(button);
+    if (recipe.getBoundingClientRect().bottom > innerHeight)
+      recipe.scrollIntoView({block:"nearest", behavior:reduce ? "instant" : "smooth"});
+  });
+  choose(skills[0]);
+
+  const gauge = document.querySelector(".timer i");
+  const combo = document.querySelector("#combo");
+  const state = document.querySelector("#combo-state");
+  let value = 1, start = 0, frame;
+  function multiplier(elapsed) {
+    return 1 + (value - 1) * Math.max(0, Math.min(1, (4.8 - elapsed) / .8));
+  }
+  function update() {
+    const elapsed = (performance.now() - start) / 1000;
+    const left = value === 1 ? 0 : Math.max(0, 4 - elapsed);
+    const shown = multiplier(elapsed);
+    gauge.style.transform = "scaleX(" + left / 4 + ")";
+    combo.textContent = document.querySelector("#mult-val").textContent = "×" + shown.toFixed(1);
+    document.querySelector("#mult-bar").style.width = ((shown - 1) / 7 * 100) + "%";
+    if (elapsed < 4.8 && value > 1) {
+      state.textContent = left ? left.toFixed(1) + " s left to keep the chain" : "Chain draining";
+      frame = requestAnimationFrame(update);
+    } else state.textContent = "Score a skillshot to start.";
+  }
+  function score(increment) {
+    cancelAnimationFrame(frame);
+    value = increment ? Math.min(8, multiplier((performance.now() - start) / 1000) + increment) : 1;
+    start = performance.now();
+    update();
+  }
+  document.querySelector("#award").onclick = () => score(.1);
+  document.querySelector("#hall").onclick = () => score(.5);
+  document.querySelector("#clear").onclick = () => score(0);
+  update();
 
   // ----- Copy hash -----
   document.querySelectorAll("[data-copy]").forEach((b) => {
@@ -53,6 +94,13 @@
 })();
 
 const menu = document.querySelector(".menu");
+const compact = matchMedia("(max-width: 1100px)");
+function layoutMenu() {
+  menu.hidden = !compact.matches;
+  menu.setAttribute("aria-expanded", "false");
+}
+compact.addEventListener("change", layoutMenu);
+layoutMenu();
 const collapse = () => menu.setAttribute("aria-expanded", "false");
 menu.addEventListener("click", () => menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true"));
 document.addEventListener("click", e => { if (!menu.contains(e.target)) collapse(); });
@@ -71,32 +119,37 @@ if (matchMedia("(max-width: 760px)").matches || navigator.connection?.saveData) 
 document.querySelector("#watch").addEventListener("click", e => {
   if (!trailer.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
-  trailer.showModal(); updateYard();
+  trailer.showModal();
   film.play().catch(() => { /* Native controls remain available. */ });
 });
 trailer.addEventListener("close", () => film.pause());
 trailer.addEventListener("click", e => { if (e.target === trailer) trailer.close(); });
 
-const yard = document.querySelector(".hero__image");
-const motion = document.querySelector(".motion");
-let animate = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
-let onScreen = false;
-function updateYard() {
-  if (animate && onScreen && !trailer.open && !document.hidden) {
-    if (!yard.src) yard.src = "assets/kiln.mp4";
-    yard.play().catch(() => { if (yard.paused) showMotionState(); });
-  } else yard.pause();
-}
-function showMotionState() {
-  motion.textContent = yard.paused ? "▶" : "Ⅱ";
-  motion.setAttribute("aria-label", yard.paused ? "Play background video" : "Pause background video");
-}
-motion.hidden = false;
-motion.onclick = () => { animate = yard.paused; updateYard(); };
-yard.onplay = yard.onpause = showMotionState;
-new IntersectionObserver(([entry]) => {
-  onScreen = entry.isIntersecting;
-  updateYard();
-}).observe(yard);
-document.addEventListener("visibilitychange", updateYard);
-trailer.addEventListener("close", updateYard);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".hero__image, .move__media video").forEach(video => {
+  const button = video.parentElement.querySelector(".motion");
+  const label = video.dataset.src ? "clip" : "background video";
+  let enabled = !still, visible = !video.dataset.src;
+  video.muted = true;
+  const source = video.dataset.src || (innerWidth <= 760 || navigator.connection?.saveData ? "assets/kiln-mobile.mp4" : "assets/kiln.mp4?v=2");
+  function sync() {
+    if (enabled && visible && !document.querySelector("dialog[open]") && !document.hidden) {
+      if (!video.src && (video.dataset.src || still)) video.src = source;
+      video.play().catch(state);
+    } else video.pause();
+  }
+  function state() {
+    button.textContent = video.paused ? "▶ Play" : "Ⅱ";
+    button.setAttribute("aria-label", (video.paused ? "Play " : "Pause ") + label);
+  }
+  sync();
+  button.hidden = false;
+  button.onclick = () => { enabled = video.paused; sync(); };
+  video.onplay = video.onpause = state;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(video);
+  document.addEventListener("visibilitychange", sync);
+  document.querySelectorAll("dialog").forEach(d => new MutationObserver(sync).observe(d, {attributes:true, attributeFilter:["open"]}));
+});
