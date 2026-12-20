@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One More Shift — free FPS for Windows · Solo and private multiplayer</title>
-<meta name="description" content="Grapple, wall-run and chain skillshots through an endless factory. Play solo offline, take on Survival or invite a friend for co-op or a duel. Free on Windows 10/11.">
+<meta name="description" content="Playtest One More Shift 0.3.5, a free Windows FPS. Defend Kiln 09 in Zombie, build a practice map or team up with a friend in private co-op.">
 <meta name="theme-color" content="#090E10">
 <meta property="og:title" content="One More Shift">
 <meta property="og:description" content="Hook them in. Kick them out. One more shift. Play solo or invite a friend. Free FPS for Windows.">
@@ -12,10 +12,6 @@
 <meta property="og:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:video" content="https://onemoreshift.relicstech.site/assets/video/trailer-1080p.mp4">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="1920">
-<meta property="og:video:height" content="1080">
 <link rel="canonical" href="https://onemoreshift.relicstech.site/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,24 +31,21 @@
     <span>One More Shift</span>
   </a>
   <nav class="bar__nav" aria-label="Sections">
-    <a href="#briefing">Trailer</a>
+    <a href="#briefing">Kiln 09</a>
     <a href="#floor">The floor</a>
     <a href="#payroll">Payroll</a>
     <a href="#arsenal">Arsenal</a>
     <a href="#controls">Controls</a>
     <a class="bar__discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
   </nav>
-  <a class="btn btn--small" href="#clock-in">Clock in <span class="btn__meta">v0.3.4.1</span></a>
+  <a class="btn btn--small" href="#clock-in">Playtest <span class="btn__meta">v0.3.5</span></a>
 </header>
 
 <main id="main">
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
-  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/loop-hook-kick-poster.jpg" aria-hidden="true">
-    <source src="assets/video/loop-hook-kick-720p.webm" type="video/webm">
-    <source src="assets/video/loop-hook-kick.mp4" type="video/mp4">
-  </video>
+  <img class="hero__image" src="assets/img/10-kiln-arrival.png" width="1280" height="720" fetchpriority="high" alt="">
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="hero__body">
@@ -62,19 +55,19 @@
       <span>More</span>
       <span class="hero__title-accent">Shift</span>
     </h1>
-    <p class="hero__tag">Hook them in. Kick them out.<br>Hold the warehouse alone, fight side by side or challenge a friend to a duel.</p>
+    <p class="hero__tag">Hook them in. Kick them out.<br>Board up the windows in Kiln 09, clear halls with a friend or settle a duel.</p>
     <div class="hero__actions">
-      <a class="btn" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.4.1/OneMoreShift-Setup.exe">
+      <a class="btn" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.5/OneMoreShift-Setup.exe">
         Download for Windows
-        <span class="btn__meta">405 MB</span>
+        <span class="btn__meta">v0.3.5</span>
       </a>
-      <a class="btn btn--ghost btn--play" href="#briefing" data-play-trailer>Watch the trailer <span class="btn__meta">1:30</span></a>
+      <a class="btn btn--ghost" href="#briefing">Inside Kiln 09</a>
       <a class="btn btn--ghost btn--discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Join the Discord</a>
     </div>
     <ul class="stamps" aria-label="What this game is">
       <li><b>Astra 6.3</b>wrote every line</li>
       <li><b>0</b>lines of story</li>
-      <li><b>v0.3.4.1</b>updated as we go</li>
+      <li><b>v0.3.5</b>public playtest</li>
     </ul>
   </div>
 
@@ -86,71 +79,37 @@
 
 <div class="hazard" aria-hidden="true"></div>
 
-<!-- ============ BRIEFING / PROMO VIDEO ============ -->
+<!-- ============ BRIEFING / PRIVATE BUILD ============ -->
 <section class="section briefing" id="briefing" aria-labelledby="briefing-title">
   <div class="sign">
     <span class="sign__num">01</span>
     <div>
-      <p class="sign__label">Hall 01 · Briefing</p>
-      <h2 class="sign__title" id="briefing-title">Nobody wrote this by hand</h2>
+      <p class="sign__label">Hall 01 · Zombie · Private test build 0.3.5</p>
+      <h2 class="sign__title" id="briefing-title">Inside Kiln 09</h2>
     </div>
   </div>
 
   <div class="briefing__grid">
-    <figure class="monitor" id="promo">
-      <div class="monitor__head">
-        <span class="monitor__led"></span>
-        <span>CH-01 · Official trailer</span>
-        <span class="monitor__right">1:30 · sound on</span>
-      </div>
-      <div class="monitor__screen">
-        <!-- main.js picks trailer-720p.mp4 on small screens / data saver, trailer-1080p.mp4 otherwise -->
-        <video id="trailer" preload="none" playsinline poster="assets/video/trailer-poster.jpg"
-               data-src-hd="assets/video/trailer-1080p.mp4" data-src-sd="assets/video/trailer-720p.mp4">
-          <source src="assets/video/trailer-1080p.mp4" type="video/mp4">
-        </video>
-        <button class="monitor__start" type="button" id="trailer-start" aria-label="Play the trailer, 1 minute 30, with sound">
-          <span class="monitor__bar"><span class="monitor__play" aria-hidden="true"><i></i><i></i></span><span class="monitor__status">Play trailer</span></span>
-          <span class="monitor__sub">1:30 · sound on · seven chapters below</span>
-          <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
-          <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-        </button>
-      </div>
-      <ol class="chapters" aria-label="Trailer chapters">
-        <li><button type="button" data-t="0"><b>0:00</b>One developer</button></li>
-        <li><button type="button" data-t="14"><b>0:14</b>Astra 6.3</button></li>
-        <li><button type="button" data-t="18"><b>0:18</b>Early vs now</button></li>
-        <li><button type="button" data-t="28"><b>0:28</b>Prompted, not programmed</button></li>
-        <li><button type="button" data-t="36"><b>0:36</b>Gameplay</button></li>
-        <li><button type="button" data-t="66"><b>1:06</b>100% playable</button></li>
-        <li><button type="button" data-t="78"><b>1:18</b>Play it yourself</button></li>
-      </ol>
-      <figcaption class="monitor__foot">
-        <a href="assets/video/trailer-1080p.mp4" download>Download trailer (MP4)</a>
-        <details class="credits">
-          <summary>Music &amp; sound credits</summary>
-          <p>Music: kulakovka (Pixabay).</p>
-          <ul>
-            <li>“Cinematic Boom Impact Warning” by EminYILDIRIM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/EminYILDIRIM/sounds/541600">source</a></li>
-            <li>“Risers - Horror Whooshes Tension Builder 1” by original_sound, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://freesound.org/people/original_sound/sounds/494981">source</a></li>
-            <li>“Keyboard Typing Sounds” by crz1990, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://freesound.org/people/crz1990/sounds/135872">source</a></li>
-            <li>“Suspense Whoosh/Transition” by tyops, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/tyops/sounds/275143">source</a></li>
-            <li>“Sword Hit Heavy” by EminYILDIRIM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/EminYILDIRIM/sounds/536104">source</a></li>
-          </ul>
-        </details>
-      </figcaption>
-    </figure>
-
+    <div class="kiln-shots">
+      <figure class="monitor">
+        <a class="monitor__screen" href="assets/img/10-kiln-arrival.png"><img src="assets/img/10-kiln-arrival.png" width="1280" height="720" alt="The starting pistol aimed across the yard at the illuminated Kiln 09 sign"></a>
+        <figcaption class="monitor__foot"><span>01 · Arrival</span><span>Private build 0.3.5</span></figcaption>
+      </figure>
+      <figure class="monitor">
+        <a class="monitor__screen" href="assets/img/11-kiln-closeup.png"><img src="assets/img/11-kiln-closeup.png" width="1280" height="720" loading="lazy" alt="Two zombies close in beside the green container in Kiln 09"></a>
+        <figcaption class="monitor__foot"><span>02 · Close quarters</span><span>Private build 0.3.5</span></figcaption>
+      </figure>
+    </div>
     <div class="briefing__copy">
-      <p class="lede">One More Shift was vibe-coded end to end by the AI model <strong>Astra 6.3</strong>. The code, the levels, the weapons, the menus, the scoring — all of it.</p>
-      <p>A person described the game in plain words and played the builds. Astra did the rest. What you download is a real, playable idea, not a tech demo — and it keeps changing as the feedback comes in.</p>
+      <p class="lede">Four zombies. Twelve rounds in the pistol. Make every shot count while you save for the first wall weapon.</p>
+      <p>Zombie replaces Survival in the 0.3.5 test build. Patch up the windows between rounds, choose which shutter to open first and watch the floor for new threats.</p>
       <dl class="specs specs--credits">
-        <div><dt>Code</dt><dd>Astra 6.3</dd></div>
-        <div><dt>Level design</dt><dd>Astra 6.3</dd></div>
-        <div><dt>Story</dt><dd>None. On purpose.</dd></div>
-        <div><dt>Playtesting</dt><dd>You</dd></div>
+        <div><dt>Starting weapon</dt><dd>Gale P9</dd></div>
+        <div><dt>Reserve</dt><dd>36 rounds</dd></div>
+        <div><dt>Foundry access</dt><dd>400 points</dd></div>
+        <div><dt>Security access</dt><dd>600 points</dd></div>
       </dl>
-      <p class="fineprint">It's a prototype: expect bugs, rough edges and big changes between builds. Found one? Tell us on <a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a> or <a href="https://github.com/weewooo/one-more-shift/issues">GitHub</a> — it goes straight into the next shift.</p>
+      <p class="fineprint">The playtest also adds a local map builder, eight new Push locations and shared pickups in Endless co-op. <a href="#modes">Explore the modes</a></p>
     </div>
   </div>
 
@@ -162,7 +121,8 @@
       <li><span class="buildlog__v">0.3.2</span><span>New logo, grip and route fixes</span></li>
       <li><span class="buildlog__v">0.3.3</span><span>Public source and Windows installer</span></li>
       <li><span class="buildlog__v">0.3.4</span><span>Networking groundwork and installer updates</span></li>
-      <li class="is-now"><span class="buildlog__v">0.3.4.1</span><span>Private multiplayer and solo Survival</span></li>
+      <li><span class="buildlog__v">0.3.4.1</span><span>Private multiplayer and solo Survival</span></li>
+      <li class="is-now"><span class="buildlog__v">0.3.5</span><span>Zombie, map builder and co-op upgrades</span></li>
     </ol>
   </div>
 </section>
@@ -181,10 +141,7 @@
   <ol class="moves">
     <li class="move">
       <div class="move__media">
-        <video muted loop playsinline preload="none" poster="assets/video/loop-grapple-city-poster.jpg" data-autoplay>
-          <source src="assets/video/loop-grapple-city-720p.webm" type="video/webm">
-          <source src="assets/video/loop-grapple-city.mp4" type="video/mp4">
-        </video>
+        <img src="assets/img/05-city-gallery-960.jpg" srcset="assets/img/05-city-gallery-960.jpg 960w, assets/img/05-city-gallery.jpg 1920w" sizes="(min-width: 861px) 50vw, 100vw" width="1920" height="1080" alt="The elevated route above the city" loading="lazy">
         <span class="move__key" aria-hidden="true">Q</span>
       </div>
       <div class="move__text">
@@ -195,24 +152,18 @@
     </li>
     <li class="move">
       <div class="move__media">
-        <video muted loop playsinline preload="none" poster="assets/video/loop-hook-kick-poster.jpg" data-autoplay>
-          <source src="assets/video/loop-hook-kick-720p.webm" type="video/webm">
-          <source src="assets/video/loop-hook-kick.mp4" type="video/mp4">
-        </video>
+        <img src="assets/img/02-hook-and-kick-960.jpg" srcset="assets/img/02-hook-and-kick-960.jpg 960w, assets/img/02-hook-and-kick.jpg 1920w" sizes="(min-width: 861px) 50vw, 100vw" width="1920" height="1080" alt="A guard pulled off balance at close range" loading="lazy">
         <span class="move__key" aria-hidden="true">F</span>
       </div>
       <div class="move__text">
         <p class="move__step">Step 2</p>
         <h3>Reel and kick</h3>
-        <p>Hook an enemy instead and they come to you. Look at a trap and kick. Spikes, fuse boxes, scrap rollers and the hydraulic press all pay out — red barrels go off when they hit something hard.</p>
+        <p>Pull a guard close and kick them into the spikes. For a trickier finish, knock them under a hanging load and shoot the latch.</p>
       </div>
     </li>
     <li class="move">
       <div class="move__media">
-        <video muted loop playsinline preload="none" poster="assets/video/loop-garage-firefight-poster.jpg" data-autoplay>
-          <source src="assets/video/loop-garage-firefight-720p.webm" type="video/webm">
-          <source src="assets/video/loop-garage-firefight.mp4" type="video/mp4">
-        </video>
+        <img src="assets/img/03-firefight-garage-960.jpg" srcset="assets/img/03-firefight-garage-960.jpg 960w, assets/img/03-firefight-garage.jpg 1920w" sizes="(min-width: 861px) 50vw, 100vw" width="1920" height="1080" alt="A firefight in the garage" loading="lazy">
         <span class="move__key" aria-hidden="true">×8</span>
       </div>
       <div class="move__text">
@@ -225,13 +176,13 @@
 
   <div class="ticker" aria-label="Some of the skillshots in the game">
     <div class="ticker__track">
-      <span>Reel and Deal</span><span>Spike Dinner</span><span>Brick Hello</span><span>Pull, Kick, Crush</span><span>Air Mail</span><span>Wall Dancer</span><span>Pane Crasher</span><span>Hung Out To Dry</span><span>Clockwork</span><span>Meat Grinder</span><span>Domino</span><span>Yard Sale</span><span>Special Delivery</span><span>Gravity Check</span><span>Final Word</span><span>Skeet</span>
+      <span>Reel and Deal</span><span>Spike Dinner</span><span>Brick Hello</span><span>Pull, Kick, Crush</span><span>Air Mail</span><span>Wall Dancer</span><span>Pane Crasher</span><span>Hung Out To Dry</span><span>Clockwork</span><span>Spike Relay</span><span>Hot Current</span><span>Switchback</span><span>Special Delivery</span><span>Gravity Check</span><span>Final Word</span><span>Skeet</span>
     </div>
     <div class="ticker__track" aria-hidden="true">
-      <span>Reel and Deal</span><span>Spike Dinner</span><span>Brick Hello</span><span>Pull, Kick, Crush</span><span>Air Mail</span><span>Wall Dancer</span><span>Pane Crasher</span><span>Hung Out To Dry</span><span>Clockwork</span><span>Meat Grinder</span><span>Domino</span><span>Yard Sale</span><span>Special Delivery</span><span>Gravity Check</span><span>Final Word</span><span>Skeet</span>
+      <span>Reel and Deal</span><span>Spike Dinner</span><span>Brick Hello</span><span>Pull, Kick, Crush</span><span>Air Mail</span><span>Wall Dancer</span><span>Pane Crasher</span><span>Hung Out To Dry</span><span>Clockwork</span><span>Spike Relay</span><span>Hot Current</span><span>Switchback</span><span>Special Delivery</span><span>Gravity Check</span><span>Final Word</span><span>Skeet</span>
     </div>
   </div>
-  <p class="ticker__note">57 skillshots to find. Open Pause › Skillshots to see what you've discovered and what's still locked.</p>
+  <p class="ticker__note">72 skillshots to find. Open Pause › Skillshots to see what you've discovered and what's still locked.</p>
 </section>
 
 <!-- ============ PAYROLL: TRAP SCORING ============ -->
@@ -292,32 +243,44 @@
     <li>
       <span class="roster__code">PSH</span>
       <h3>Push</h3>
-      <p>A fresh route every run. Survive as many halls as you can, take the fork that suits you, skip fights if you want.</p>
+      <p>Pick your route at each fork. Cross the basin at Drydock or climb the walkways above Press Foundry. Eight new locations join the rotation.</p>
       <span class="roster__tag">Main mode</span>
     </li>
     <li>
       <span class="roster__code">DLY</span>
       <h3>Daily Push</h3>
-      <p>One route per calendar day, the same for everyone. Run it again and again and beat your own board.</p>
+      <p>Everyone gets the same route for each local date. Replay it to beat your best score on this PC.</p>
       <span class="roster__tag">Standard difficulty</span>
     </li>
     <li>
       <span class="roster__code">ARN</span>
       <h3>Arena</h3>
-      <p>Hold one room, wave after wave. Between waves pick one of three upgrades that last for that run only.</p>
-      <span class="roster__tag roster__tag--lock">Unlocks at Hall 5</span>
+      <p>Reach hall 5 in Push to unlock Arena. Tackle a new wave, complete optional goals and pick one of three upgrades for the rest of the run.</p>
+      <span class="roster__tag roster__tag--lock">Solo · Waves</span>
     </li>
     <li>
-      <span class="roster__code">SRV</span>
-      <h3>Survival</h3>
-      <p>This early test uses your solo loadout in one warehouse with two side areas. Wall purchases give you one loaded magazine. There is no Max Ammo pickup yet. More fixes are in development.</p>
+      <span class="roster__code">ZMB</span>
+      <h3>Zombie</h3>
+      <p>Start with a Gale P9 in Kiln 09. Repair broken windows, buy a weapon off the wall and open the Foundry or Security. Grab Max Ammo to refill both reserves. Jump over the Bloom Tyrant’s shockwave.</p>
       <span class="roster__tag">Solo</span>
     </li>
     <li>
       <span class="roster__code">NET</span>
       <h3>Private match</h3>
-      <p>Choose <strong>Play › Private multiplayer</strong> on both PCs with the same build. Host a duel, movement practice, three waves of co-op or Endless Co-op. Share the six-character code. Your friend enters it and selects <strong>Join</strong>.</p>
+      <p>Open <strong>Play › Private multiplayer</strong>, customize your nametag and share a six-character invite. Practice movement, fight a revolver duel to five or survive three waves together. Both players can vote for a rematch after a duel.</p>
       <span class="roster__tag">Online · 2 players</span>
+    </li>
+    <li>
+      <span class="roster__code">CO-OP</span>
+      <h3>Endless co-op</h3>
+      <p>Fight through 21 rooms across six districts. Break glass for both players, share weapons and supplies after the first kill, then stand together at exit A or B to continue.</p>
+      <span class="roster__tag">Online · 2 players</span>
+    </li>
+    <li>
+      <span class="roster__code">MAP</span>
+      <h3>Route editor</h3>
+      <p>Choose three stops and a seed for Push. Or open <strong>Map builder</strong> to lay out your own practice course with ramps, raised decks, cover and targets. Save it on this PC.</p>
+      <span class="roster__tag">Local · Solo</span>
     </li>
     <li>
       <span class="roster__code">TRN</span>
@@ -334,13 +297,13 @@
     <span class="sign__num">05</span>
     <div>
       <p class="sign__label">Hall 05 · Weapon bench</p>
-      <h2 class="sign__title" id="arsenal-title">Eight tools. Two hands.</h2>
+      <h2 class="sign__title" id="arsenal-title">Eight bench weapons. Pick two.</h2>
     </div>
   </div>
 
   <div class="arsenal__grid">
     <figure class="arsenal__shot">
-      <img src="assets/img/08-weapon-bench-960.jpg" srcset="assets/img/08-weapon-bench-960.jpg 960w, assets/img/08-weapon-bench.jpg 1920w" sizes="(min-width: 900px) 55vw, 100vw" alt="The weapon bench with an assault rifle and muzzle attachments" loading="lazy">
+      <img src="assets/img/08-weapon-bench-960.jpg" srcset="assets/img/08-weapon-bench-960.jpg 960w, assets/img/08-weapon-bench.jpg 1920w" sizes="(min-width: 900px) 55vw, 100vw" alt="The weapon bench in build 0.3.3, with an assault rifle and muzzle attachments" loading="lazy">
       <figcaption>Fit up to two parts in different slots. Complete workbench tasks or earn solo mastery rewards at 5, 15 and 30 kills with each weapon.</figcaption>
     </figure>
 
@@ -359,7 +322,8 @@
       </tbody>
     </table>
   </div>
-  <p class="arsenal__note">*The carbine fires three shots at this rate, then pauses between bursts. Carry two. Grab an AR, SMG or pump off the floor mid-run with G. One grenade every 12 seconds, and a dodge roll on V that reloads as you tumble.</p>
+  <p class="arsenal__note">*The carbine fires three shots at this rate, then pauses between bursts. Carry two. Grab an AR, SMG or pump off the floor mid-run with G. Throw a grenade every 12 seconds. Roll with V to reload from reserve.</p>
+  <p class="arsenal__note"><strong>Zombie exclusives</strong> · Rivet Arc can strike a second zombie. Furnace 8 can set a target on fire. Overclock your equipped weapon at the Foundry forge for 2,500 points, then 5,000 more for tier 2.</p>
 </section>
 
 <!-- ============ GALLERY ============ -->
@@ -372,7 +336,7 @@
     </div>
   </div>
 
-  <p class="section__intro">The trailer and screenshots show build 0.3.3. The current playtest adds private multiplayer, solo Survival and three more weapons.</p>
+  <p class="section__intro">These earlier shots show build 0.3.3. For the private 0.3.5 test build, see <a href="#briefing">Kiln 09</a>.</p>
   <div class="shots">
     <a class="shot shot--wide" href="assets/img/06-takedown.jpg"><img src="assets/img/06-takedown-960.jpg" alt="A takedown in a factory hall" loading="lazy"><span>Takedown</span></a>
     <a class="shot" href="assets/img/05-city-gallery.jpg"><img src="assets/img/05-city-gallery-960.jpg" alt="Stairs up to the gallery overlooking the city" loading="lazy"><span>City side</span></a>
@@ -404,9 +368,9 @@
     <div class="keyrow"><span class="kbd-group"><kbd>V</kbd></span><span>Dodge roll + instant reload</span><span class="pad">R3</span></div>
     <div class="keyrow"><span class="kbd-group"><kbd>E</kbd></span><span>Grenade</span><span class="pad">D-pad up</span></div>
     <div class="keyrow"><span class="kbd-group"><kbd>R</kbd></span><span>Reload</span><span class="pad">X</span></div>
-    <div class="keyrow"><span class="kbd-group"><kbd>G</kbd></span><span>Pick up weapon</span><span class="pad">D-pad down</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd>G</kbd></span><span>Pick up gear or hold to buy and repair in Zombie</span><span class="pad">D-pad down</span></div>
   </div>
-  <p class="controls__note">Remap gameplay actions under Options › Controls. Each has two keyboard or mouse slots and one controller slot. Esc and Start stay reserved for pause.</p>
+  <p class="controls__note">Set auto-sprint or remap gameplay actions under Options › Controls. Each has two keyboard or mouse slots and one controller slot. Esc and Start stay reserved for pause.</p>
 </section>
 
 <!-- ============ CLOCK IN: DOWNLOAD ============ -->
@@ -416,21 +380,24 @@
       <span>IN</span>
     </div>
     <div class="timecard__body">
-      <p class="sign__label">Time card · Build 0.3.4.1</p>
-      <h2 class="timecard__title" id="clockin-title">Clock in</h2>
-      <p class="timecard__lede">This build focuses on the private multiplayer preview. Solo play works offline without an account. For a private match, both players need internet and the same release. This is a prototype. If the host leaves, the match ends.</p>
+      <p class="sign__label">Time card · Windows 0.3.5</p>
+      <h2 class="timecard__title" id="clockin-title">Playtest</h2>
+      <p class="timecard__lede">This is an experimental 0.3.5 build. Expect changes between playtests. Solo play works offline without an account. Private multiplayer is experimental and requires the same build on both PCs.</p>
 
-      <a class="btn btn--big" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.4.1/OneMoreShift-Setup.exe">
+      <a class="btn btn--big" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.5/OneMoreShift-Setup.exe">
         Download OneMoreShift-Setup.exe
-        <span class="btn__meta">Windows · 405 MB</span>
+        <span class="btn__meta">Windows · 64-bit</span>
       </a>
 
       <dl class="timecard__rows">
-        <div><dt>System</dt><dd>Windows 10 or 11 (64-bit), GPU with Vulkan or DirectX 12</dd></div>
-        <div><dt>Updates</dt><dd>The title screen silently checks public GitHub releases once per session. Select the update button to open the release page. Downloads and installation are manual.</dd></div>
-        <div><dt>Before setup</dt><dd>This playtest is unsigned. Verify the SHA-256 before running the installer. Keep Windows protections enabled.</dd></div>
-        <div><dt>Release</dt><dd><a href="https://github.com/weewooo/one-more-shift/releases/tag/v0.3.4.1">Release notes and known issues</a> · 404,835,048 bytes</dd></div>
-        <div><dt>SHA-256</dt><dd><code class="hash">ac36de4805bf66573ce217dd53d786991071acc6bb5c1c8a7fd15e26c266703c</code> <button class="copy" type="button" data-copy="ac36de4805bf66573ce217dd53d786991071acc6bb5c1c8a7fd15e26c266703c">Copy</button></dd></div>
+        <div><dt>System</dt><dd>Windows 10 or 11 (64-bit). Try the Laptop or Competitive preset under Options › Graphics to reduce GPU load.</dd></div>
+        <div><dt>Online</dt><dd>Two players, internet and matching 0.3.5 builds. Older clients cannot join. The host can approve guests on a reusable invite. Menus leave play running. If the host leaves, the match ends. Some networks block connections.</dd></div>
+        <div><dt>Privacy</dt><dd>Your partner sees your display name and may see your IP address. Share invites privately with someone you trust.</dd></div>
+        <div><dt>LAN</dt><dd>Duels only. Both players need an invite from a separate server on a trusted local network. The connection is unencrypted. Keep the invite key private.</dd></div>
+        <div><dt>Updates</dt><dd>Public builds check GitHub once per session. For a manual check, open Patch notes › Check releases. GitHub receives your IP address. A newer installer shows an update button that opens the release page. You choose whether to download and install it.</dd></div>
+        <div><dt>Before setup</dt><dd>Verify the installer’s SHA-256 before running it. Keep Windows protections enabled.</dd></div>
+        <div><dt>Release</dt><dd><a href="https://github.com/weewooo/one-more-shift/releases/tag/v0.3.5">Release notes and known issues</a> · 408227881 bytes</dd></div>
+        <div><dt>SHA-256</dt><dd><code class="hash">50d745e061ba9a0a60d5ab5a19a4f625bba316de60e71a053d83471fc2cadba6</code> <button class="copy" type="button" data-copy="50d745e061ba9a0a60d5ab5a19a4f625bba316de60e71a053d83471fc2cadba6">Copy</button></dd></div>
         <div><dt>Community</dt><dd><a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a> — new builds, patch notes, bug reports and playtest chat</dd></div>
         <div><dt>Source</dt><dd><a href="https://github.com/weewooo/one-more-shift">Source code on GitHub</a> · <a href="https://github.com/weewooo/one-more-shift/issues">Report a bug</a></dd></div>
       </dl>
@@ -445,6 +412,17 @@
   <div class="foot__inner">
     <p class="foot__mark"><span class="chev" aria-hidden="true"></span>One More Shift</p>
     <p>Fully vibe-coded by Astra 6.3 — a playable prototype that gets updated as we go. Made with Godot. Type set in Barlow (SIL OFL).</p>
+        <details class="credits">
+          <summary>Earlier trailer credits · media omitted</summary>
+          <p>Music: kulakovka (Pixabay).</p>
+          <ul>
+            <li>“Cinematic Boom Impact Warning” by EminYILDIRIM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/EminYILDIRIM/sounds/541600">source</a></li>
+            <li>“Risers - Horror Whooshes Tension Builder 1” by original_sound, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://freesound.org/people/original_sound/sounds/494981">source</a></li>
+            <li>“Keyboard Typing Sounds” by crz1990, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://freesound.org/people/crz1990/sounds/135872">source</a></li>
+            <li>“Suspense Whoosh/Transition” by tyops, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/tyops/sounds/275143">source</a></li>
+            <li>“Sword Hit Heavy” by EminYILDIRIM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/EminYILDIRIM/sounds/536104">source</a></li>
+          </ul>
+        </details>
     <nav class="foot__links" aria-label="Footer">
       <a href="https://github.com/weewooo/one-more-shift/blob/main/source/ASSET_LICENSES.md">Credits &amp; licences</a>
       <a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
