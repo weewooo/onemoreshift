@@ -51,3 +51,52 @@
     });
   });
 })();
+
+const menu = document.querySelector(".menu");
+const collapse = () => menu.setAttribute("aria-expanded", "false");
+menu.addEventListener("click", () => menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", e => { if (!menu.contains(e.target)) collapse(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    collapse();
+    menu.focus();
+  }
+});
+
+const trailer = document.querySelector(".trailer");
+const film = trailer.querySelector("video");
+if (matchMedia("(max-width: 760px)").matches || navigator.connection?.saveData) {
+  film.src = "assets/video/trailer-720p.mp4";
+}
+document.querySelector("#watch").addEventListener("click", e => {
+  if (!trailer.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  trailer.showModal(); updateYard();
+  film.play().catch(() => { /* Native controls remain available. */ });
+});
+trailer.addEventListener("close", () => film.pause());
+trailer.addEventListener("click", e => { if (e.target === trailer) trailer.close(); });
+
+const yard = document.querySelector(".hero__image");
+const motion = document.querySelector(".motion");
+let animate = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+let onScreen = false;
+function updateYard() {
+  if (animate && onScreen && !trailer.open && !document.hidden) {
+    if (!yard.src) yard.src = "assets/kiln.mp4";
+    yard.play().catch(() => { if (yard.paused) showMotionState(); });
+  } else yard.pause();
+}
+function showMotionState() {
+  motion.textContent = yard.paused ? "▶" : "Ⅱ";
+  motion.setAttribute("aria-label", yard.paused ? "Play background video" : "Pause background video");
+}
+motion.hidden = false;
+motion.onclick = () => { animate = yard.paused; updateYard(); };
+yard.onplay = yard.onpause = showMotionState;
+new IntersectionObserver(([entry]) => {
+  onScreen = entry.isIntersecting;
+  updateYard();
+}).observe(yard);
+document.addEventListener("visibilitychange", updateYard);
+trailer.addEventListener("close", updateYard);

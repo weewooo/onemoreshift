@@ -30,10 +30,11 @@
     <span class="chev" aria-hidden="true"></span>
     <span>One More Shift</span>
   </a>
-  <nav class="bar__nav" aria-label="Sections">
+  <button class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+  <nav id="sections" class="bar__nav" aria-label="Sections">
     <a href="#briefing">Kiln 09</a>
-    <a href="#floor">The floor</a>
-    <a href="#payroll">Payroll</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#modes">Modes</a>
     <a href="#arsenal">Arsenal</a>
     <a href="#controls">Controls</a>
     <a class="bar__discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
@@ -45,36 +46,31 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
-  <img class="hero__image" src="assets/img/10-kiln-arrival.png" width="1280" height="720" fetchpriority="high" alt="">
+  <video class="hero__image" poster="assets/kiln.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+  <button class="motion" type="button" aria-label="Play background video" hidden>▶</button>
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="hero__body">
-    <p class="eyebrow"><span class="eyebrow__ai">100% vibe-coded by Astra 6.3</span> Free FPS · Solo or two players · Windows</p>
+    <p class="eyebrow">Free Windows FPS &nbsp; / &nbsp; Solo + private multiplayer</p>
     <h1 class="hero__title" id="hero-title">
-      <span>One</span>
-      <span>More</span>
+      <span>One More</span>
       <span class="hero__title-accent">Shift</span>
     </h1>
-    <p class="hero__tag">Hook them in. Kick them out.<br>Board up the windows in Kiln 09, clear halls with a friend or settle a duel.</p>
+    <p class="hero__tag">Swing above the factory floor. Hook a guard midair and kick him into the press.</p>
     <div class="hero__actions">
       <a class="btn" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.5.2/OneMoreShift-Setup.exe">
         Download for Windows
         <span class="btn__meta">v0.3.5.2</span>
       </a>
-      <a class="btn btn--ghost" href="#briefing">Inside Kiln 09</a>
-      <a class="btn btn--ghost btn--discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Join the Discord</a>
+      <a class="btn btn--ghost" id="watch" href="assets/video/trailer-1080p.mp4"><span aria-hidden="true">▶</span> Watch trailer <span class="btn__meta">1:30</span></a>
+      <a class="btn btn--ghost discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Join Discord</a>
     </div>
-    <ul class="stamps" aria-label="What this game is">
-      <li><b>Astra 6.3</b>wrote every line</li>
-      <li><b>0</b>lines of story</li>
-      <li><b>v0.3.5.2</b>public playtest</li>
-    </ul>
+    <a class="explore" href="#modes">Explore game modes &nbsp; ↓</a>
   </div>
-
-  <div class="hero__floor" aria-hidden="true">
-    <span class="floor-num">01</span>
-    <span class="chevrons">›››</span>
-  </div>
+  <dialog class="lightbox trailer" aria-label="One More Shift gameplay trailer">
+    <form method="dialog"><button class="lightbox__close" aria-label="Close trailer">×</button></form>
+    <video controls playsinline preload="none" src="assets/video/trailer-1080p.mp4" aria-label="One More Shift official trailer" poster="assets/video/trailer-poster.jpg"></video>
+  </dialog>
 </section>
 
 <div class="hazard" aria-hidden="true"></div>
@@ -425,7 +421,7 @@
     <p class="foot__mark"><span class="chev" aria-hidden="true"></span>One More Shift</p>
     <p>Fully vibe-coded by Astra 6.3 — a playable prototype that gets updated as we go. Made with Godot. Type set in Barlow (SIL OFL).</p>
         <details class="credits">
-          <summary>Earlier trailer credits · media omitted</summary>
+          <summary>Trailer music &amp; sound credits</summary>
           <p>Music: kulakovka (Pixabay).</p>
           <ul>
             <li>“Cinematic Boom Impact Warning” by EminYILDIRIM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://freesound.org/people/EminYILDIRIM/sounds/541600">source</a></li>
@@ -439,6 +435,7 @@
       <a href="https://github.com/weewooo/one-more-shift/blob/main/source/ASSET_LICENSES.md">Credits &amp; licences</a>
       <a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
       <a href="https://github.com/weewooo/one-more-shift/issues">Feedback</a>
+      <a href="https://github.com/weewooo/one-more-shift">GitHub</a>
       <a href="#top">Back to top</a>
     </nav>
   </div>
