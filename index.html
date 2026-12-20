@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One More Shift — free single-player FPS for Windows</title>
-<meta name="description" content="A fast single-player FPS prototype where you grapple, wall-run and chain skillshots through an endless factory. Free, offline, Windows 10/11.">
+<title>One More Shift — free FPS for Windows · Solo and private multiplayer</title>
+<meta name="description" content="Grapple, wall-run and chain skillshots through an endless factory. Play solo offline, take on Survival or invite a friend for co-op or a duel. Free on Windows 10/11.">
 <meta name="theme-color" content="#090E10">
 <meta property="og:title" content="One More Shift">
-<meta property="og:description" content="Hook them in. Kick them out. One more shift. Free single-player FPS for Windows.">
+<meta property="og:description" content="Hook them in. Kick them out. One more shift. Play solo or invite a friend. Free FPS for Windows.">
 <meta property="og:url" content="https://onemoreshift.relicstech.site/">
 <meta property="og:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-1200x630.jpg">
 <meta property="og:image:width" content="1200">
@@ -42,7 +42,7 @@
     <a href="#controls">Controls</a>
     <a class="bar__discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
   </nav>
-  <a class="btn btn--small" href="#clock-in">Clock in <span class="btn__meta">v0.3.4</span></a>
+  <a class="btn btn--small" href="#clock-in">Clock in <span class="btn__meta">v0.3.4.1</span></a>
 </header>
 
 <main id="main">
@@ -56,17 +56,17 @@
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="hero__body">
-    <p class="eyebrow"><span class="eyebrow__ai">100% vibe-coded by Astra 6.3</span> Free single-player FPS · Windows</p>
+    <p class="eyebrow"><span class="eyebrow__ai">100% vibe-coded by Astra 6.3</span> Free FPS · Solo or two players · Windows</p>
     <h1 class="hero__title" id="hero-title">
       <span>One</span>
       <span>More</span>
       <span class="hero__title-accent">Shift</span>
     </h1>
-    <p class="hero__tag">Hook them in. Kick them out.<br>No story, no cutscenes — just a factory that never closes, and a shooter that no human wrote.</p>
+    <p class="hero__tag">Hook them in. Kick them out.<br>Hold the warehouse alone, fight side by side or challenge a friend to a duel.</p>
     <div class="hero__actions">
-      <a class="btn" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.4/OneMoreShift-Setup.exe">
+      <a class="btn" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.4.1/OneMoreShift-Setup.exe">
         Download for Windows
-        <span class="btn__meta">403 MB</span>
+        <span class="btn__meta">405 MB</span>
       </a>
       <a class="btn btn--ghost btn--play" href="#briefing" data-play-trailer>Watch the trailer <span class="btn__meta">1:30</span></a>
       <a class="btn btn--ghost btn--discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Join the Discord</a>
@@ -74,7 +74,7 @@
     <ul class="stamps" aria-label="What this game is">
       <li><b>Astra 6.3</b>wrote every line</li>
       <li><b>0</b>lines of story</li>
-      <li><b>v0.3.4</b>updated as we go</li>
+      <li><b>v0.3.4.1</b>updated as we go</li>
     </ul>
   </div>
 
@@ -161,8 +161,8 @@
       <li><span class="buildlog__v">0.3.1</span><span>Installer + Start menu entry</span></li>
       <li><span class="buildlog__v">0.3.2</span><span>New logo, grip and route fixes</span></li>
       <li><span class="buildlog__v">0.3.3</span><span>Public source and Windows installer</span></li>
-      <li class="is-now"><span class="buildlog__v">0.3.4</span><span>Networking groundwork and installer updates</span></li>
-      <li class="is-next"><span class="buildlog__v">next</span><span>Whatever your feedback says — <a href="https://discord.gg/uGYAzs5kNr" rel="noopener">say it on Discord</a></span></li>
+      <li><span class="buildlog__v">0.3.4</span><span>Networking groundwork and installer updates</span></li>
+      <li class="is-now"><span class="buildlog__v">0.3.4.1</span><span>Private multiplayer and solo Survival</span></li>
     </ol>
   </div>
 </section>
@@ -176,7 +176,7 @@
       <h2 class="sign__title" id="floor-title">Never stop moving</h2>
     </div>
   </div>
-  <p class="section__intro">No plot to follow. You start in the depot, the route builds itself from 40 room variants, and it ends when you do. Swing up to the gallery, take the alley through the city, or follow the forest path.</p>
+  <p class="section__intro">No plot to follow. You start in the depot, the route changes as you go, and it ends when you do. Swing up to the gallery, take the alley through the city, or follow the forest path.</p>
 
   <ol class="moves">
     <li class="move">
@@ -308,6 +308,18 @@
       <span class="roster__tag roster__tag--lock">Unlocks at Hall 5</span>
     </li>
     <li>
+      <span class="roster__code">SRV</span>
+      <h3>Survival</h3>
+      <p>This early test uses your solo loadout in one warehouse with two side areas. Wall purchases give you one loaded magazine. There is no Max Ammo pickup yet. More fixes are in development.</p>
+      <span class="roster__tag">Solo</span>
+    </li>
+    <li>
+      <span class="roster__code">NET</span>
+      <h3>Private match</h3>
+      <p>Choose <strong>Play › Private multiplayer</strong> on both PCs with the same build. Host a duel, movement practice, three waves of co-op or Endless Co-op. Share the six-character code. Your friend enters it and selects <strong>Join</strong>.</p>
+      <span class="roster__tag">Online · 2 players</span>
+    </li>
+    <li>
       <span class="roster__code">TRN</span>
       <h3>Training</h3>
       <p>Eight standing, jumping and strafing targets and a wall-run lane. F6 reshuffles them.</p>
@@ -322,7 +334,7 @@
     <span class="sign__num">05</span>
     <div>
       <p class="sign__label">Hall 05 · Weapon bench</p>
-      <h2 class="sign__title" id="arsenal-title">Five tools. Two hands.</h2>
+      <h2 class="sign__title" id="arsenal-title">Eight tools. Two hands.</h2>
     </div>
   </div>
 
@@ -341,10 +353,13 @@
         <tr><th scope="row">Assault rifle</th><td>28</td><td>30</td><td><span class="meter" style="--v:.75"></span>650</td></tr>
         <tr><th scope="row">Pump shotgun</th><td>17×10</td><td>4</td><td><span class="meter" style="--v:.08"></span>71</td></tr>
         <tr><th scope="row">Sniper rifle</th><td>102</td><td>5</td><td><span class="meter" style="--v:.06"></span>48</td></tr>
+        <tr><th scope="row">Burst carbine</th><td>36</td><td>24</td><td><span class="meter" style="--v:.92"></span>800*</td></tr>
+        <tr><th scope="row">Marksman rifle</th><td>67</td><td>12</td><td><span class="meter" style="--v:.26"></span>222</td></tr>
+        <tr><th scope="row">Heavy automatic</th><td>33</td><td>60</td><td><span class="meter" style="--v:.62"></span>536</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="arsenal__note">Carry two. Grab an AR, SMG or pump off the floor mid-run with G. One grenade every 12 seconds, and a dodge roll on V that reloads as you tumble.</p>
+  <p class="arsenal__note">*The carbine fires three shots at this rate, then pauses between bursts. Carry two. Grab an AR, SMG or pump off the floor mid-run with G. One grenade every 12 seconds, and a dodge roll on V that reloads as you tumble.</p>
 </section>
 
 <!-- ============ GALLERY ============ -->
@@ -400,20 +415,21 @@
       <span>IN</span>
     </div>
     <div class="timecard__body">
-      <p class="sign__label">Time card · Build 0.3.4</p>
+      <p class="sign__label">Time card · Build 0.3.4.1</p>
       <h2 class="timecard__title" id="clockin-title">Clock in</h2>
-      <p class="timecard__lede">Play offline on your own. No account or launcher required. The installer can update the original 0.3.3 release. Online co-op is still in development.</p>
+      <p class="timecard__lede">This build focuses on the private multiplayer preview. Solo play works offline without an account. For a private match, both players need internet and the same release. This is a prototype. If the host leaves, the match ends.</p>
 
-      <a class="btn btn--big" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.4/OneMoreShift-Setup.exe">
+      <a class="btn btn--big" href="https://github.com/weewooo/one-more-shift/releases/download/v0.3.4.1/OneMoreShift-Setup.exe">
         Download OneMoreShift-Setup.exe
-        <span class="btn__meta">Windows · 403 MB</span>
+        <span class="btn__meta">Windows · 405 MB</span>
       </a>
 
       <dl class="timecard__rows">
         <div><dt>System</dt><dd>Windows 10 or 11 (64-bit), GPU with Vulkan or DirectX 12</dd></div>
+        <div><dt>Updates</dt><dd>The title screen silently checks public GitHub releases once per session. Select the update button to open the release page. Downloads and installation are manual.</dd></div>
         <div><dt>Before setup</dt><dd>This playtest is unsigned. Verify the SHA-256 before running the installer. Keep Windows protections enabled.</dd></div>
-        <div><dt>Release</dt><dd><a href="https://github.com/weewooo/one-more-shift/releases/tag/v0.3.4">Release notes and known issues</a> · 403,020,367 bytes</dd></div>
-        <div><dt>SHA-256</dt><dd><code class="hash">1496b28a961824116d1e07bfbaae3deb1103610d491537e144b3b2e9d9bb7c54</code> <button class="copy" type="button" data-copy="1496b28a961824116d1e07bfbaae3deb1103610d491537e144b3b2e9d9bb7c54">Copy</button></dd></div>
+        <div><dt>Release</dt><dd><a href="https://github.com/weewooo/one-more-shift/releases/tag/v0.3.4.1">Release notes and known issues</a> · 404,835,048 bytes</dd></div>
+        <div><dt>SHA-256</dt><dd><code class="hash">ac36de4805bf66573ce217dd53d786991071acc6bb5c1c8a7fd15e26c266703c</code> <button class="copy" type="button" data-copy="ac36de4805bf66573ce217dd53d786991071acc6bb5c1c8a7fd15e26c266703c">Copy</button></dd></div>
         <div><dt>Community</dt><dd><a href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a> — new builds, patch notes, bug reports and playtest chat</dd></div>
         <div><dt>Source</dt><dd><a href="https://github.com/weewooo/one-more-shift">Source code on GitHub</a> · <a href="https://github.com/weewooo/one-more-shift/issues">Report a bug</a></dd></div>
       </dl>
