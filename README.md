@@ -3,7 +3,7 @@
 Static one-page site for **One More Shift** (free single-player FPS for Windows, fully vibe-coded by Astra 6.3).
 Plain HTML/CSS/JS. No build step, no dependencies, no external requests (fonts are self-hosted).
 
-Built from the game's Website-Kit (version 0.3.3, 18.12.2026).
+The media comes from the game's Website-Kit (0.3.3, 18 December 2026). The download is the public Windows playtest v0.3.4.
 
 ## Files
 
@@ -54,11 +54,11 @@ and update the chapter times.
 
 ## Updating for a new build
 
-Search `index.html` for `0.3.3`, `385 MB`, the SHA-256 and the VirusTotal link and replace them; add a line to the **Build log** list (move `is-now` to the new entry).
+Check the published release asset on GitHub. Update both download links, version labels, size in decimal MB, exact byte count and release notes link in `index.html`. Use the same SHA-256 for the visible hash and `data-copy`. Add a Build log entry, move `is-now` and adjust the desktop column count in `style.css` to fit the list. Update the public download link below.
 
 ## Links used
 
-- Download: `https://github.com/weewooo/one-more-shift/releases/download/v0.3.3/OneMoreShift-Setup.exe`
+- Download: `https://github.com/weewooo/one-more-shift/releases/download/v0.3.4/OneMoreShift-Setup.exe`
 - Discord: `https://discord.gg/uGYAzs5kNr` (nav, hero, briefing, build log, download card, footer)
 - Source / issues: `https://github.com/weewooo/one-more-shift`
 - Credits: `https://github.com/weewooo/one-more-shift/blob/main/source/ASSET_LICENSES.md`
