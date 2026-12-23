@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Barlow-Medium.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=042">
+<link rel="stylesheet" href="style.css?v=043">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
     <source media="(max-width: 760px) and (prefers-reduced-motion: no-preference)" src="assets/video/hero-mobile.mp4" type="video/mp4">
     <source media="(prefers-reduced-motion: no-preference)" src="assets/video/hero.mp4" type="video/mp4">
   </video>
-  <button class="motion" type="button" aria-label="Play background video">▶ Play</button>
+  <button hidden class="motion" type="button" aria-label="Play background video">▶ Play</button>
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="hero__body">
@@ -96,7 +96,7 @@
       <div class="line__media">
         <div class="monitor__clip clip">
           <video muted playsinline loop preload="none" data-src="assets/video/push.mp4" poster="assets/video/push.webp" aria-label="Two Push halls: a swing below a lifting magnet in a warehouse, then a sprint down a street"></video>
-          <button class="motion" type="button" aria-label="Play clip">▶</button>
+          <button hidden class="motion" type="button" aria-label="Play clip">▶</button>
         </div>
       </div>
       <div class="line__text">
@@ -109,7 +109,7 @@
       <div class="line__media">
         <div class="monitor__clip clip">
           <video muted playsinline loop preload="none" data-src="assets/video/open-world.mp4" poster="assets/video/open-world.webp" aria-label="The hook catches a roof edge and carries the player over the rooftops of the city"></video>
-          <button class="motion" type="button" aria-label="Play clip">▶</button>
+          <button hidden class="motion" type="button" aria-label="Play clip">▶</button>
         </div>
       </div>
       <div class="line__text">
@@ -122,7 +122,7 @@
       <div class="line__media">
         <div class="monitor__clip clip">
           <video muted playsinline loop preload="none" data-src="assets/video/zombie.mp4" poster="assets/video/zombie.webp" aria-label="A horde closes in across the yard of Calder Freight while the player fires a pistol"></video>
-          <button class="motion" type="button" aria-label="Play clip">▶</button>
+          <button hidden class="motion" type="button" aria-label="Play clip">▶</button>
         </div>
       </div>
       <div class="line__text">
@@ -236,7 +236,7 @@
       <div class="move__media clip">
         <video muted playsinline loop preload="none" data-src="assets/video/swing-041.mp4" poster="assets/video/swing-041.webp" aria-label="A swing from a roof beam through a pumping station, then a slide into the exit tunnel"></video>
         <span class="move__key" aria-hidden="true">Q</span>
-        <button class="motion" type="button" aria-label="Play clip">▶</button>
+        <button hidden class="motion" type="button" aria-label="Play clip">▶</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 1</p>
@@ -248,7 +248,7 @@
       <div class="move__media clip">
         <video muted playsinline loop preload="none" data-src="assets/video/kick-041.mp4" poster="assets/video/kick-041.webp" aria-label="A guard is reeled in on a city street and kicked back into an explosion"></video>
         <span class="move__key" aria-hidden="true">Q + F</span>
-        <button class="motion" type="button" aria-label="Play clip">▶</button>
+        <button hidden class="motion" type="button" aria-label="Play clip">▶</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 2</p>
@@ -515,6 +515,7 @@
 <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
   <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
   <img alt="">
+  <p class="lightbox__wait" role="status"></p>
   <div class="gallery-controls">
     <button aria-label="Previous screenshot">‹</button>
     <span aria-live="polite"></span>
@@ -523,7 +524,7 @@
 </dialog>
 
 <script src="release.js" defer></script>
-<script src="main.js?v=042" defer></script>
+<script src="main.js?v=043" defer></script>
 <script src="catalog.js" defer></script>
 <script src="bench.js?v=042" defer></script>
 </body>

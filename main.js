@@ -11,13 +11,22 @@
   const box = document.querySelector("#lightbox");
   const shots = [...document.querySelectorAll(".shot, .monitor__screen")];
   const controls = box.querySelector(".gallery-controls");
+  const wait = box.querySelector(".lightbox__wait");
+  box.querySelector("img").onload = () => box.classList.remove("is-loading");
+  box.querySelector("img").onerror = () => { wait.textContent = "This picture could not be loaded."; };
   let current = 0;
   function show(index) {
     current = (index + shots.length) % shots.length;
     const link = shots[current];
     const image = box.querySelector("img");
+    const small = link.querySelector("img");
+    // The small picture from the page stands in until the large one is there.
+    image.style.backgroundImage = `url("${small.currentSrc || small.src}")`;
+    wait.textContent = "Loading picture…";
+    box.classList.add("is-loading");
     image.src = link.href;
-    image.alt = link.querySelector("img").alt;
+    image.alt = small.alt;
+    if (image.complete && image.naturalWidth) box.classList.remove("is-loading");
     controls.querySelector("span").textContent = (current + 1) + " / " + shots.length + "   ·   " + image.alt;
   }
   shots.forEach((link, index) => link.onclick = event => {
@@ -129,21 +138,24 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll(".hero__image, .clip video").forEach(video => {
   const button = video.parentElement.querySelector(".motion");
   const label = video.dataset.src ? "clip" : "background video";
-  let enabled = !still && !navigator.connection?.saveData, visible = !video.dataset.src;
+  let enabled = !still && !navigator.connection?.saveData, visible = !video.dataset.src, refused = false;
   video.muted = true;
   const source = video.dataset.src || (innerWidth <= 760 ? "assets/video/hero-mobile.mp4" : "assets/video/hero.mp4");
   function sync() {
     if (enabled && visible && !document.querySelector("dialog[open]") && !document.hidden) {
       if (!video.src && (video.dataset.src || still)) video.src = source;
-      video.play().catch(state);
+      video.play().catch(e => { refused = e.name === "NotAllowedError"; state(); });
     } else video.pause();
+    state();
   }
+  // "Play" appears only if the browser refuses autoplay, motion is reduced or the visitor paused the clip.
   function state() {
+    if (!video.paused) refused = false;
+    button.hidden = video.paused && enabled && !refused;
     button.textContent = video.paused ? "▶ Play" : "Ⅱ";
     button.setAttribute("aria-label", (video.paused ? "Play " : "Pause ") + label);
   }
   sync();
-  button.hidden = false;
   button.onclick = () => { enabled = video.paused; sync(); };
   video.onplay = video.onpause = state;
   new IntersectionObserver(([entry]) => {

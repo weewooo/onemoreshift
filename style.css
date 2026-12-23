@@ -549,3 +549,7 @@ button:disabled { opacity: .48; cursor: default; }
   .bench canvas { aspect-ratio: auto; height: 440px; object-fit: contain; }
 }
 #lightbox img { width: min(94vw, 129vh); aspect-ratio: 16 / 9; height: auto; } /* keeps its size while a picture loads */
+#lightbox img { background: var(--panel) center / contain no-repeat; }
+.lightbox__wait { display: none; position: absolute; top: 8px; left: 8px; margin: 0; padding: 10px 14px; background: var(--ink); color: var(--text); font: 600 16px/1.5 var(--cond); text-transform: uppercase; letter-spacing: .08em; }
+.is-loading .lightbox__wait { display: block; }
+.motion[hidden] { display: none; }
