@@ -129,9 +129,9 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll(".hero__image, .clip video").forEach(video => {
   const button = video.parentElement.querySelector(".motion");
   const label = video.dataset.src ? "clip" : "background video";
-  let enabled = !still, visible = !video.dataset.src;
+  let enabled = !still && !navigator.connection?.saveData, visible = !video.dataset.src;
   video.muted = true;
-  const source = video.dataset.src || (innerWidth <= 760 || navigator.connection?.saveData ? "assets/video/hero-mobile.mp4" : "assets/video/hero.mp4");
+  const source = video.dataset.src || (innerWidth <= 760 ? "assets/video/hero-mobile.mp4" : "assets/video/hero.mp4");
   function sync() {
     if (enabled && visible && !document.querySelector("dialog[open]") && !document.hidden) {
       if (!video.src && (video.dataset.src || still)) video.src = source;
@@ -154,17 +154,24 @@ document.querySelectorAll(".hero__image, .clip video").forEach(video => {
   document.querySelectorAll("dialog").forEach(d => new MutationObserver(sync).observe(d, {attributes:true, attributeFilter:["open"]}));
 });
 
-// The installer only runs on Windows: phones get the page link to open on a PC instead.
-if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+// The installer only runs on Windows. Phones and tablets never get the .exe link, only this page's address for the PC.
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+  const link = "https://onemoreshift.relicstech.site/";
+  document.querySelectorAll(".phone-note").forEach(note => { note.hidden = false; });
   document.querySelectorAll("[data-installer]").forEach(button => {
-    button.firstChild.textContent = "Copy link for your PC ";
-    button.querySelector(".btn__meta").removeAttribute("data-version");
-    button.querySelector(".btn__meta").textContent = "Windows only";
+    const label = button.firstChild, meta = button.querySelector(".btn__meta");
+    button.removeAttribute("data-installer"); // release.js no longer puts the download back
+    button.href = link;
+    label.textContent = "Copy link for your PC ";
+    meta.removeAttribute("data-version");
+    meta.textContent = "Windows only";
     button.addEventListener("click", async e => {
       e.preventDefault();
-      const link = "https://onemoreshift.relicstech.site/";
-      try { await navigator.clipboard.writeText(link); button.firstChild.textContent = "Link copied "; }
-      catch { prompt("Open this link on your PC", link); }
+      try {
+        await navigator.clipboard.writeText(link);
+        label.textContent = "Link copied ";
+        setTimeout(() => { label.textContent = "Copy link for your PC "; }, 2400);
+      } catch { prompt("Open this link on your PC", link); }
     });
   });
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One More Shift — free FPS for Windows · Solo and private multiplayer</title>
-<meta name="description" content="Playtest One More Shift, a free Windows FPS. Explore a first open world, hold out in Zombie or team up with a friend in private co-op.">
+<meta name="description" content="Playtest One More Shift, a free Windows FPS. Run from hall to hall in Push, roam a first open world or hold out in Zombie.">
 <meta name="theme-color" content="#090E10">
 <meta property="og:title" content="One More Shift">
 <meta property="og:description" content="Hook them in. Kick them out. One more shift. Play solo or invite a friend. Free FPS for Windows.">
@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-041.jpg">
 <link rel="icon" href="assets/brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
-<link rel="stylesheet" href="style.css?v=041">
+<link rel="stylesheet" href="style.css?v=042">
 </head>
 <body>
 
@@ -31,11 +31,11 @@
   </a>
   <button hidden class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
   <nav id="sections" class="bar__nav" aria-label="Sections">
-    <a href="#briefing">New in 0.4</a>
-    <a href="#floor">Movement</a>
-    <a href="#gallery">Gallery</a>
     <a href="#modes">Modes</a>
+    <a href="#briefing">New in 0.4.1</a>
+    <a href="#floor">Movement</a>
     <a href="#arsenal">Arsenal</a>
+    <a href="#gallery">Gallery</a>
     <a href="#controls">Controls</a>
     <a class="bar__discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Discord</a>
   </nav>
@@ -59,7 +59,7 @@
       <span>One More</span>
       <span class="hero__title-accent">Shift</span>
     </h1>
-    <p class="hero__tag">Swing above the factory floor. Hook a guard midair and kick him into the press.</p>
+    <p class="hero__tag">Swing above the factory floor. Hook a guard from midair and kick them into the spikes.</p>
     <div class="hero__actions">
       <a class="btn" data-installer href="https://github.com/weewooo/one-more-shift/releases/download/v0.4.1/OneMoreShift-Setup.exe">
         Download for Windows
@@ -68,6 +68,7 @@
       <a class="btn btn--ghost" id="watch" href="assets/video/trailer-1080p.mp4"><span aria-hidden="true">▶</span> Watch trailer <span class="btn__meta">Earlier build · 1:30</span></a>
       <a class="btn btn--ghost discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Join Discord</a>
     </div>
+    <p class="phone-note" hidden>One More Shift is a Windows game. Copy the link and open it on your PC.</p>
     <a class="explore" href="#modes">Explore game modes &nbsp; ↓</a>
   </div>
   <dialog class="lightbox trailer" aria-label="One More Shift gameplay trailer">
@@ -78,12 +79,106 @@
 
 <div class="hazard" aria-hidden="true"></div>
 
-<!-- ============ BRIEFING / PRIVATE BUILD ============ -->
-<section class="section briefing" id="briefing" aria-labelledby="briefing-title">
+<!-- ============ MODES ============ -->
+<section class="section modes" id="modes" aria-labelledby="modes-title">
   <div class="sign">
     <span class="sign__num">01</span>
     <div>
-      <p class="sign__label">Hall 01 · Prototype 0.4.1</p>
+      <p class="sign__label">Hall 01 · Shift roster</p>
+      <h2 class="sign__title" id="modes-title">Pick your shift</h2>
+    </div>
+  </div>
+
+  <div class="lines">
+    <article class="line line--lead">
+      <div class="line__media">
+        <div class="monitor__clip clip">
+          <video muted playsinline loop preload="none" data-src="assets/video/push.mp4" poster="assets/video/push.webp" aria-label="Two Push halls: a swing below a lifting magnet in a warehouse, then a sprint down a street"></video>
+          <button class="motion" type="button" aria-label="Play clip">▶</button>
+        </div>
+      </div>
+      <div class="line__text">
+        <h3>Push</h3>
+        <p>Run straight from hall to hall. Take ammunition from dropped guns and pick one of two weapons at the gun locker every five halls. Wait too long and hunters come through the door behind you.</p>
+        <p class="line__tag">Endless · Solo ranking</p>
+      </div>
+    </article>
+    <article class="line">
+      <div class="line__media">
+        <div class="monitor__clip clip">
+          <video muted playsinline loop preload="none" data-src="assets/video/open-world.mp4" poster="assets/video/open-world.webp" aria-label="The hook catches a roof edge and carries the player over the rooftops of the city"></video>
+          <button class="motion" type="button" aria-label="Play clip">▶</button>
+        </div>
+      </div>
+      <div class="line__text">
+        <h3>Open world</h3>
+        <p>Roam a city, a harbor, forest and a quarry in one connected world. This is a first version: some places are still sparse, and goals and a story come later. In the game it is called <strong>Roaming</strong>.</p>
+        <p class="line__tag">First version · Solo</p>
+      </div>
+    </article>
+    <article class="line">
+      <div class="line__media">
+        <div class="monitor__clip clip">
+          <video muted playsinline loop preload="none" data-src="assets/video/zombie.mp4" poster="assets/video/zombie.webp" aria-label="A horde closes in across the yard of Calder Freight while the player fires a pistol"></video>
+          <button class="motion" type="button" aria-label="Play clip">▶</button>
+        </div>
+      </div>
+      <div class="line__text">
+        <h3>Zombie</h3>
+        <p>Start at Calder Freight with a Gale P9 and 500 points. Repair windows, open doors, switch on the power and buy perks. Every fifth round is a swarm. Every tenth brings the Bloom Tyrant.</p>
+        <p class="line__tag">Rounds · Solo or 2 players</p>
+      </div>
+    </article>
+  </div>
+
+  <details class="fold roster-fold"><summary>Six more modes in the build</summary>
+  <ul class="roster roster--more">
+    <li>
+      <span class="roster__code">DLY</span>
+      <h4>Daily Push</h4>
+      <p>Everyone gets the same route for each local date. Replay it to beat your best score on this PC.</p>
+      <span class="roster__tag">Standard difficulty</span>
+    </li>
+    <li>
+      <span class="roster__code">ARN</span>
+      <h4>Arena</h4>
+      <p>Reach hall 5 in Push and finish the run to unlock Arena. Tackle a new wave, complete optional goals and pick one of three upgrades for the rest of the run.</p>
+      <span class="roster__tag">Solo · Waves</span>
+    </li>
+    <li>
+      <span class="roster__code">NET</span>
+      <h4>Private match</h4>
+      <p>Open <strong>Play › Private multiplayer</strong>, customize your nametag and share a six-character invite. Practice movement, fight a revolver duel to five or survive three waves together. Both players can vote for a rematch after a duel.</p>
+      <span class="roster__tag">Online · 2 players</span>
+    </li>
+    <li>
+      <span class="roster__code">CO-OP</span>
+      <h4>Endless co-op</h4>
+      <p>Clear a hall together, share weapons and supplies after the first kill, then stand at exit A or B to continue. This is still the older co-op. A rebuilt one is in the works.</p>
+      <span class="roster__tag">Online · 2 players</span>
+    </li>
+    <li>
+      <span class="roster__code">MAP</span>
+      <h4>Route editor</h4>
+      <p>Choose three stops and a seed for Push. Or open <strong>Map builder</strong> to lay out your own practice course with ramps, raised decks, cover and targets. Save it on this PC.</p>
+      <span class="roster__tag">Local · Solo</span>
+    </li>
+    <li>
+      <span class="roster__code">TRN</span>
+      <h4>Training</h4>
+      <p>Eight standing, jumping and strafing targets and a wall-run lane. F6 reshuffles them.</p>
+      <span class="roster__tag">No pressure</span>
+    </li>
+  </ul>
+  </details>
+</section>
+
+<!-- ============ BRIEFING / PRIVATE BUILD ============ -->
+<section class="section briefing" id="briefing" aria-labelledby="briefing-title">
+  <div class="sign">
+    <span class="sign__num">02</span>
+    <div>
+      <p class="sign__label">Hall 02 · Prototype 0.4.1</p>
       <h2 class="sign__title" id="briefing-title">New in the prototype</h2>
     </div>
   </div>
@@ -91,30 +186,30 @@
   <div class="briefing__grid">
     <div class="kiln-shots">
       <figure class="monitor">
-        <a class="monitor__screen" href="assets/img/041-open-world.webp"><img src="assets/img/041-open-world-960.webp" width="960" height="540" alt="View over the rooftops of the open world, mid-swing with the hook in the left hand and a revolver in the right"></a>
-        <figcaption class="monitor__foot"><span>01 · Open world</span><span>Prototype 0.4.1</span></figcaption>
+        <a class="monitor__screen" href="assets/img/041-hook.webp"><img src="assets/img/041-hook-960.webp" width="960" height="540" alt="The hook pulls the player up to a lifting magnet under a warehouse roof" loading="lazy"></a>
+        <figcaption class="monitor__foot"><span>01 · Push</span><span>Prototype 0.4.1</span></figcaption>
       </figure>
       <figure class="monitor">
-        <div class="monitor__clip clip">
-          <video muted playsinline loop preload="none" data-src="assets/video/zombie.mp4" poster="assets/video/zombie.webp" aria-label="A horde closes in across the yard of Calder Freight while the player fires a pistol"></video>
-          <button class="motion" type="button" aria-label="Play clip">▶</button>
-        </div>
+        <a class="monitor__screen" href="assets/img/041-horde.webp"><img src="assets/img/041-horde-960.webp" width="960" height="540" alt="Zombies close in at the loading dock gate, which costs 750 points to open" loading="lazy"></a>
         <figcaption class="monitor__foot"><span>02 · Zombie</span><span>Prototype 0.4.1</span></figcaption>
       </figure>
     </div>
     <div class="briefing__copy">
       <p class="lede">Push is back, Zombie is faster and the pistol is new. Early, rough and playable.</p>
-      <p>Zombies now get faster instead of tougher, with 19 gaits and deaths that fit the weapon. The mode takes place at Calder Freight, a freight depot with doors to open, power to switch on, perks, a supply crate, a refit press and traps. Every fifth round is a swarm. Every tenth brings the Bloom Tyrant.</p>
-      <p>Push and Daily Push run straight through one hall after another again, with hunters at your back, gun lockers and scarce ammunition. The open world has its own mode, Roaming.</p>
-      <p>Enemies take visible wounds, and the game has new enemies, painted textures and new light.</p>
-      <p class="fineprint">This is a prototype. Areas are unfinished, the first load after an update is long and multiplayer is being rebuilt. Both players need 0.4.1. <a href="#modes">Explore the modes</a></p>
+      <ul class="changes">
+        <li><strong>Push</strong> is its own endless mode again, with hunters, gun lockers and scarce ammunition.</li>
+        <li><strong>Zombie</strong> gets faster instead of tougher, with 19 gaits and deaths that fit the weapon. Every wall slot holds a different gun, and the hook stays outside.</li>
+        <li><strong>The open world</strong> has its own mode, Roaming. The city in it runs much smoother than in 0.4.0.</li>
+        <li><strong>Two players</strong> can buy, open doors and revive in Zombie again.</li>
+      </ul>
+      <p class="fineprint"><strong>Still rough:</strong> the first load after an update is long, big fights can drop the frame rate and the open world is sparse in places. Co-op is still the old one and is being rebuilt: joining can fail while a PC is loading, and Push for two has no hunters or gun lockers yet. Both players need 0.4.1.</p>
     </div>
   </div>
 
   <div class="buildlog">
     <p class="buildlog__label">Build log</p>
     <ol class="buildlog__list">
-      <li class="is-now"><span class="buildlog__v">0.4.1</span><span>Push returns, faster Zombie rounds, new pistol and working purchases for two</span></li>
+      <li class="is-now"><span class="buildlog__v">0.4.1</span><span>Push returns, Roaming gets its own mode, faster zombies, a new pistol, and buying works for two</span></li>
       <li><span class="buildlog__v">0.4.0</span><span>Prototype: open world, new Zombie map and rules, gore and a new look</span></li>
       <li><span class="buildlog__v">0.3.5.2</span><span>Download, install and restart from the title screen</span></li>
       <li><span class="buildlog__v">0.3.5.1</span><span>City and forest routes, larger Kiln halls and timed perks</span></li>
@@ -126,25 +221,25 @@
 <!-- ============ THE FLOOR: MECHANICS ============ -->
 <section class="section floor" id="floor" aria-labelledby="floor-title">
   <div class="sign">
-    <span class="sign__num">02</span>
+    <span class="sign__num">03</span>
     <div>
-      <p class="sign__label">Hall 02 · The floor</p>
+      <p class="sign__label">Hall 03 · The floor</p>
       <h2 class="sign__title" id="floor-title">Never stop moving</h2>
     </div>
   </div>
-  <p class="section__intro">No plot to follow. You start in the depot, the route changes as you go, and it ends when you do. Swing up to the gallery, take the alley through the city, or follow the forest path.</p>
+  <p class="section__intro">Push leads through pumping stations, warehouses and open streets, and it ends when you do. The hook and the kick keep you ahead.</p>
 
   <ol class="moves">
     <li class="move">
       <div class="move__media clip">
-        <video muted playsinline loop preload="none" data-src="assets/video/swing-041.mp4" poster="assets/video/swing-041.webp" aria-label="The hook catches a roof edge and carries the player at speed over the rooftops of the city"></video>
+        <video muted playsinline loop preload="none" data-src="assets/video/swing-041.mp4" poster="assets/video/swing-041.webp" aria-label="A swing from a roof beam through a pumping station, then a slide into the exit tunnel"></video>
         <span class="move__key" aria-hidden="true">Q</span>
         <button class="motion" type="button" aria-label="Play clip">▶</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 1</p>
         <h3>Swing</h3>
-        <p>Sprint, jump and aim above you. Hold Q to catch an edge or a beam. Release as you swing forward to carry your speed over the rooftops.</p>
+        <p>Sprint, jump and aim above you. Hold Q to catch an edge or a beam. Release as you swing forward to keep your speed, then hit Ctrl to slide through the exit.</p>
       </div>
     </li>
     <li class="move">
@@ -199,15 +294,15 @@
   <div id="recipe" aria-live="polite">
     <h3></h3><strong></strong><ol></ol>
   </div>
-  <p class="ticker__note">72 skillshots to find. Open Pause › Skillshots to see what you've discovered and what's still locked.</p>
+  <p class="ticker__note">89 skillshots to find. Open Pause › Skillshots to see what you've discovered and what's still locked.</p>
 </section>
 
 <!-- ============ PAYROLL: TRAP SCORING ============ -->
 <section class="section payroll" id="payroll" aria-labelledby="payroll-title">
   <div class="sign">
-    <span class="sign__num">03</span>
+    <span class="sign__num">04</span>
     <div>
-      <p class="sign__label">Hall 03 · Payroll</p>
+      <p class="sign__label">Hall 04 · Payroll</p>
       <h2 class="sign__title" id="payroll-title">Overtime pays</h2>
     </div>
   </div>
@@ -248,78 +343,6 @@
   </div>
 </section>
 
-<!-- ============ MODES ============ -->
-<section class="section modes" id="modes" aria-labelledby="modes-title">
-  <div class="sign">
-    <span class="sign__num">04</span>
-    <div>
-      <p class="sign__label">Hall 04 · Shift roster</p>
-      <h2 class="sign__title" id="modes-title">Pick your shift</h2>
-    </div>
-  </div>
-
-  <ul class="roster">
-    <li>
-      <span class="roster__code">PSH</span>
-      <h3>Push</h3>
-      <p>Run straight from hall to hall. Take ammunition from dropped guns, pick one of two weapons at the locker and stay ahead of the hunters.</p>
-      <span class="roster__tag roster__tag--lock">Main mode</span>
-    </li>
-    <li>
-      <span class="roster__code">ZMB</span>
-      <h3>Zombie</h3>
-      <p>Start with a Gale P9 and 500 points at Calder Freight. Repair windows, open doors, switch on the power and buy perks. Jump over the Bloom Tyrant’s shockwave.</p>
-      <span class="roster__tag roster__tag--lock">Main mode<br>Solo or 2 players</span>
-    </li>
-    <li>
-      <span class="roster__code">OPN</span>
-      <h3>Open world</h3>
-      <p>Roam city blocks, a harbor, forest and a quarry in one connected world. This is a first version: goals and the story come later. In the game it is called <strong>Roaming</strong>.</p>
-      <span class="roster__tag roster__tag--lock">Main mode</span>
-    </li>
-  </ul>
-
-  <h3 class="roster-more">Also in the build</h3>
-  <ul class="roster roster--more">
-    <li>
-      <span class="roster__code">DLY</span>
-      <h4>Daily Push</h4>
-      <p>Everyone gets the same route for each local date. Replay it to beat your best score on this PC.</p>
-      <span class="roster__tag">Standard difficulty</span>
-    </li>
-    <li>
-      <span class="roster__code">ARN</span>
-      <h4>Arena</h4>
-      <p>Reach hall 5 in Push to unlock Arena. Tackle a new wave, complete optional goals and pick one of three upgrades for the rest of the run.</p>
-      <span class="roster__tag">Solo · Waves</span>
-    </li>
-    <li>
-      <span class="roster__code">NET</span>
-      <h4>Private match</h4>
-      <p>Open <strong>Play › Private multiplayer</strong>, customize your nametag and share a six-character invite. Practice movement, fight a revolver duel to five or survive three waves together. Both players can vote for a rematch after a duel.</p>
-      <span class="roster__tag">Online · 2 players</span>
-    </li>
-    <li>
-      <span class="roster__code">CO-OP</span>
-      <h4>Endless co-op</h4>
-      <p>Choose a route through the city or the woods. Break glass for both players, share weapons and supplies after the first kill, then stand together at exit A or B to continue.</p>
-      <span class="roster__tag">Online · 2 players</span>
-    </li>
-    <li>
-      <span class="roster__code">MAP</span>
-      <h4>Route editor</h4>
-      <p>Choose three stops and a seed for Push. Or open <strong>Map builder</strong> to lay out your own practice course with ramps, raised decks, cover and targets. Save it on this PC.</p>
-      <span class="roster__tag">Local · Solo</span>
-    </li>
-    <li>
-      <span class="roster__code">TRN</span>
-      <h4>Training</h4>
-      <p>Eight standing, jumping and strafing targets and a wall-run lane. F6 reshuffles them.</p>
-      <span class="roster__tag">No pressure</span>
-    </li>
-  </ul>
-</section>
-
 <!-- ============ ARSENAL ============ -->
 <section class="section arsenal" id="arsenal" aria-labelledby="arsenal-title">
   <div class="sign">
@@ -330,7 +353,7 @@
     </div>
   </div>
 
-  <p class="section__intro">Choose a weapon, drag to rotate and try two attachments in different slots. All parts are unlocked in this preview.</p>
+  <p class="section__intro">Choose a weapon, drag to rotate and try two attachments in different slots. Every part is unlocked here. In the game you earn them.</p>
   <div class="arsenal__grid">
     <div class="bench">
       <div class="bench__top">
@@ -376,7 +399,8 @@
     <div class="performance"><h3>Performance</h3><dl id="values"></dl></div>
   </div>
   <p class="arsenal__note">*The carbine fires three shots at this rate, then pauses between bursts. Grab an AR, SMG or pump off the floor mid-run with G. Throw a grenade every 12 seconds. Roll with V to reload from reserve.</p>
-  <p class="arsenal__note"><strong>Zombie exclusives</strong> · Rivet Arc can strike a second zombie. Furnace 8 can set a target on fire. Overclock your equipped weapon at the Foundry forge for 2,500 points, then 5,000 more for tier 2.</p>
+  <p class="arsenal__note"><strong>New sidearm</strong> · Gale P9, 26 damage, 12 rounds, 343 RPM. In Push and the open world it sits on 3 and never runs out.</p>
+  <p class="arsenal__note"><strong>Zombie exclusives</strong> · Rivet Arc can strike a second zombie. Furnace 8 can set a target on fire. The refit press upgrades your equipped weapon for 2,500 points, then 5,000 more for tier 2.</p>
 </section>
 
 <!-- ============ GALLERY ============ -->
@@ -392,10 +416,10 @@
   <div class="shots">
     <a class="shot shot--wide" href="assets/img/041-push.webp"><img src="assets/img/041-push-960.webp" alt="A guard flies back down a street after a kick in Push" loading="lazy"><span>Push</span></a>
     <a class="shot" href="assets/img/041-trap.webp"><img src="assets/img/041-trap-960.webp" alt="A guard hangs in the wall spikes beside a hall door" loading="lazy"><span>Trap kill</span></a>
-    <a class="shot" href="assets/img/041-horde.webp"><img src="assets/img/041-horde-960.webp" alt="Zombies close in at the loading dock gate, which costs 750 points to open" loading="lazy"><span>Zombie</span></a>
     <a class="shot" href="assets/img/041-wallrun.webp"><img src="assets/img/041-wallrun-960.webp" alt="Wall run along a brick wall, the view tilted" loading="lazy"><span>Wall run</span></a>
-    <a class="shot" href="assets/img/041-pumps.webp"><img src="assets/img/041-pumps-960.webp" alt="A pumping station with tanks and valves, one of the Push halls" loading="lazy"><span>Push hall</span></a>
-    <a class="shot" href="assets/img/041-city.webp"><img src="assets/img/041-city-960.webp" alt="Spruce trees and tents in the forest of the open world" loading="lazy"><span>Open world</span></a>
+    <a class="shot" href="assets/img/041-open-world.webp"><img src="assets/img/041-open-world-960.webp" alt="View over the rooftops of the open world in the middle of a swing" loading="lazy"><span>Open world</span></a>
+    <a class="shot" href="assets/img/041-yard.webp"><img src="assets/img/041-yard-960.webp" alt="Zombies charge across the yard of Calder Freight" loading="lazy"><span>Zombie</span></a>
+    <a class="shot" href="assets/img/041-pumps.webp"><img src="assets/img/041-pumps-960.webp" alt="A pumping station with tanks and valves, one of the Push halls" loading="lazy"><span>Pumping station</span></a>
     <a class="shot shot--wide" href="assets/img/041-switchyard.webp"><img src="assets/img/041-switchyard-960.webp" alt="A freight switchyard with gantries, one of the Push halls" loading="lazy"><span>Switchyard</span></a>
   </div>
 </section>
@@ -415,7 +439,7 @@
     <div class="keyrow"><span class="kbd-group"><kbd class="wide">Shift</kbd></span><span>Sprint</span><span class="pad">L3</span></div>
     <div class="keyrow"><span class="kbd-group"><kbd>Ctrl</kbd><kbd>C</kbd></span><span>Slide at speed</span><span class="pad">B</span></div>
     <div class="keyrow"><span class="kbd-group"><kbd class="wide">Space</kbd></span><span>Jump, double jump, wall jump</span><span class="pad">A</span></div>
-    <div class="keyrow"><span class="kbd-group"><kbd class="hot">Q</kbd></span><span>Hook — swing or pull an enemy</span><span class="pad">LB</span></div>
+    <div class="keyrow"><span class="kbd-group"><kbd class="hot">Q</kbd></span><span>Hook, swing or pull an enemy (not in Zombie)</span><span class="pad">LB</span></div>
     <div class="keyrow"><span class="kbd-group"><kbd class="hot">F</kbd></span><span>Kick</span><span class="pad">RB</span></div>
     <div class="keyrow"><span class="kbd-group"><kbd>V</kbd></span><span>Dodge roll + instant reload</span><span class="pad">R3</span></div>
     <div class="keyrow"><span class="kbd-group"><kbd>E</kbd></span><span>Grenade</span><span class="pad">D-pad up</span></div>
@@ -440,6 +464,7 @@
         Download OneMoreShift-Setup.exe
         <span class="btn__meta">Windows · 64-bit</span>
       </a>
+      <p class="phone-note" hidden>One More Shift is a Windows game. Copy the link and open it on your PC.</p>
 
       <dl class="timecard__rows">
         <div><dt>System</dt><dd>Windows 10 or 11 (64-bit). Try the Laptop or Competitive preset under Options › Graphics to reduce GPU load.</dd></div>
@@ -496,7 +521,7 @@
 </dialog>
 
 <script src="release.js" defer></script>
-<script src="main.js?v=041" defer></script>
+<script src="main.js?v=042" defer></script>
 <script src="catalog.js" defer></script>
 <script src="bench.js" defer></script>
 </body>
