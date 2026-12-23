@@ -124,7 +124,7 @@ function refresh(message = "") {
     const change = Math.round((factor-1)*100);
     const benefit = (i === 0 || i === 3) ? change < 0 : change > 0;
     return '<div><dt>'+label+'</dt><dd>'+(base*factor).toFixed(digits)+unit+
-      '<small class="'+(benefit?"gain":"loss")+'">'+(change ? (change>0?"+":"")+change+"%" : "Stock")+'</small></dd></div>';
+      '<small class="'+(!change?"":benefit?"gain":"loss")+'">'+(change ? (change>0?"+":"")+change+"%" : "Stock")+'</small></dd></div>';
   }).join("");
   get("part-info").textContent = message || "Choose a part to fit it. Select it again to remove it.";
   draw();
