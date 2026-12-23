@@ -9,16 +9,16 @@
 <meta property="og:title" content="One More Shift">
 <meta property="og:description" content="Hook them in. Kick them out. One more shift. Play solo or invite a friend. Free FPS for Windows.">
 <meta property="og:url" content="https://onemoreshift.relicstech.site/">
-<meta property="og:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-1200x630.jpg">
+<meta property="og:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-041.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="canonical" href="https://onemoreshift.relicstech.site/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-1200x630.jpg">
+<meta name="twitter:image" content="https://onemoreshift.relicstech.site/assets/brand/social-share-041.jpg">
 <link rel="icon" href="assets/brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
-<link rel="stylesheet" href="style.css?v=bench1">
+<link rel="stylesheet" href="style.css?v=041">
 </head>
 <body>
 
@@ -46,9 +46,9 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
-  <video class="hero__image" autoplay poster="assets/kiln.webp?v=2" muted playsinline loop preload="auto" aria-hidden="true">
-    <source media="(max-width: 760px) and (prefers-reduced-motion: no-preference)" src="assets/kiln-mobile.mp4" type="video/mp4">
-    <source media="(prefers-reduced-motion: no-preference)" src="assets/kiln.mp4?v=2" type="video/mp4">
+  <video class="hero__image" autoplay poster="assets/video/hero.webp" muted playsinline loop preload="auto" aria-hidden="true">
+    <source media="(max-width: 760px) and (prefers-reduced-motion: no-preference)" src="assets/video/hero-mobile.mp4" type="video/mp4">
+    <source media="(prefers-reduced-motion: no-preference)" src="assets/video/hero.mp4" type="video/mp4">
   </video>
   <button class="motion" type="button" aria-label="Play background video">▶ Play</button>
   <div class="hero__shade" aria-hidden="true"></div>
@@ -65,14 +65,14 @@
         Download for Windows
         <span class="btn__meta" data-version>v0.4.1</span>
       </a>
-      <a class="btn btn--ghost" id="watch" href="assets/video/trailer-1080p.mp4"><span aria-hidden="true">▶</span> Watch trailer <span class="btn__meta">1:30</span></a>
+      <a class="btn btn--ghost" id="watch" href="assets/video/trailer-1080p.mp4"><span aria-hidden="true">▶</span> Watch trailer <span class="btn__meta">Earlier build · 1:30</span></a>
       <a class="btn btn--ghost discord" href="https://discord.gg/uGYAzs5kNr" rel="noopener">Join Discord</a>
     </div>
     <a class="explore" href="#modes">Explore game modes &nbsp; ↓</a>
   </div>
   <dialog class="lightbox trailer" aria-label="One More Shift gameplay trailer">
     <form method="dialog"><button class="lightbox__close" aria-label="Close trailer">×</button></form>
-    <video controls playsinline preload="none" src="assets/video/trailer-1080p.mp4" aria-label="One More Shift official trailer" poster="assets/video/trailer-poster.jpg"></video>
+    <video controls playsinline preload="none" src="assets/video/trailer-1080p.mp4" aria-label="One More Shift trailer, recorded with an earlier build" poster="assets/video/trailer-poster.jpg"></video>
   </dialog>
 </section>
 
@@ -91,12 +91,15 @@
   <div class="briefing__grid">
     <div class="kiln-shots">
       <figure class="monitor">
-        <a class="monitor__screen" href="assets/img/12-open-world.jpg"><img src="assets/img/12-open-world.jpg" width="1280" height="720" alt="Revolver in hand on a street corner beside stacked freight containers in the open world"></a>
-        <figcaption class="monitor__foot"><span>01 · Open world</span><span>Prototype 0.4.0</span></figcaption>
+        <a class="monitor__screen" href="assets/img/041-open-world.webp"><img src="assets/img/041-open-world-960.webp" width="960" height="540" alt="View over the rooftops of the open world, mid-swing with the hook in the left hand and a revolver in the right"></a>
+        <figcaption class="monitor__foot"><span>01 · Open world</span><span>Prototype 0.4.1</span></figcaption>
       </figure>
       <figure class="monitor">
-        <a class="monitor__screen" href="assets/img/13-calder-freight.jpg"><img src="assets/img/13-calder-freight.jpg" width="1280" height="720" loading="lazy" alt="Zombie co-op at Calder Freight with a partner beside a revolver on the wall"></a>
-        <figcaption class="monitor__foot"><span>02 · Zombie co-op</span><span>Prototype 0.4.0</span></figcaption>
+        <div class="monitor__clip clip">
+          <video muted playsinline loop preload="none" data-src="assets/video/zombie.mp4" poster="assets/video/zombie.webp" aria-label="A horde closes in across the yard of Calder Freight while the player fires a pistol"></video>
+          <button class="motion" type="button" aria-label="Play clip">▶</button>
+        </div>
+        <figcaption class="monitor__foot"><span>02 · Zombie</span><span>Prototype 0.4.1</span></figcaption>
       </figure>
     </div>
     <div class="briefing__copy">
@@ -111,18 +114,12 @@
   <div class="buildlog">
     <p class="buildlog__label">Build log</p>
     <ol class="buildlog__list">
-      <li><span class="buildlog__v">0.3.0</span><span>First playable push</span></li>
-      <li><span class="buildlog__v">0.3.1</span><span>Installer + Start menu entry</span></li>
-      <li><span class="buildlog__v">0.3.2</span><span>New logo, grip and route fixes</span></li>
-      <li><span class="buildlog__v">0.3.3</span><span>Public source and Windows installer</span></li>
-      <li><span class="buildlog__v">0.3.4</span><span>Networking groundwork and installer updates</span></li>
-      <li><span class="buildlog__v">0.3.4.1</span><span>Private multiplayer and solo Survival</span></li>
       <li class="is-now"><span class="buildlog__v">0.4.1</span><span>Push returns, faster Zombie rounds, new pistol and working purchases for two</span></li>
       <li><span class="buildlog__v">0.4.0</span><span>Prototype: open world, new Zombie map and rules, gore and a new look</span></li>
       <li><span class="buildlog__v">0.3.5.2</span><span>Download, install and restart from the title screen</span></li>
       <li><span class="buildlog__v">0.3.5.1</span><span>City and forest routes, larger Kiln halls and timed perks</span></li>
-      <li><span class="buildlog__v">0.3.5</span><span>Zombie, map builder and co-op upgrades</span></li>
     </ol>
+    <p class="buildlog__all"><a href="https://github.com/weewooo/one-more-shift/releases">See all releases</a></p>
   </div>
 </section>
 
@@ -139,27 +136,27 @@
 
   <ol class="moves">
     <li class="move">
-      <div class="move__media">
-        <video muted playsinline loop preload="none" data-src="assets/video/swing.mp4" poster="assets/video/swing.webp" aria-label="A grapple catches the overhead beam and carries the player above the yard"></video>
+      <div class="move__media clip">
+        <video muted playsinline loop preload="none" data-src="assets/video/swing-041.mp4" poster="assets/video/swing-041.webp" aria-label="The hook catches a roof edge and carries the player at speed over the rooftops of the city"></video>
         <span class="move__key" aria-hidden="true">Q</span>
         <button class="motion" type="button" aria-label="Play clip">▶</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 1</p>
         <h3>Swing</h3>
-        <p>Sprint, jump and aim above you. Hold Q to catch the beam. Release as you swing forward to carry your speed across the yard.</p>
+        <p>Sprint, jump and aim above you. Hold Q to catch an edge or a beam. Release as you swing forward to carry your speed over the rooftops.</p>
       </div>
     </li>
     <li class="move">
-      <div class="move__media">
-        <video muted playsinline loop preload="none" data-src="assets/video/kick.mp4" poster="assets/video/kick.webp" aria-label="A guard is pulled across the yard and kicked back"></video>
+      <div class="move__media clip">
+        <video muted playsinline loop preload="none" data-src="assets/video/kick-041.mp4" poster="assets/video/kick-041.webp" aria-label="A guard is reeled in on a city street and kicked back into an explosion"></video>
         <span class="move__key" aria-hidden="true">Q + F</span>
         <button class="motion" type="button" aria-label="Play clip">▶</button>
       </div>
       <div class="move__text">
         <p class="move__step">Step 2</p>
         <h3>Reel and kick</h3>
-        <p>Hook a guard with Q. Hit F just as they reach you to send them flying back across the yard.</p>
+        <p>Hook a guard with Q. Hit F just as they reach you to send them flying back down the street.</p>
       </div>
     </li>
     <li class="move">
@@ -221,6 +218,7 @@
         <span>Pay slip · Environmental kills</span>
         <span>Base points</span>
       </div>
+      <details class="fold fold--paper"><summary>Show the points table</summary>
       <table class="slip__table">
         <thead>
           <tr><th scope="col">Trap</th><th scope="col">Hit</th><th scope="col">Pull</th><th scope="col">Kick</th><th scope="col" class="is-hot">Pull + kick</th></tr>
@@ -232,6 +230,7 @@
           <tr><th scope="row">Hydraulic press</th><td>110</td><td>155</td><td>155</td><td class="is-hot">400</td></tr>
         </tbody>
       </table>
+      </details>
       <p class="slip__foot">A second kill within 1.5 s adds 25 %. Three in 2.5 s add 50 %. The same trap within 8 s pays 60 %, then 36 %, then 25 %.</p>
     </div>
 
@@ -264,47 +263,57 @@
       <span class="roster__code">PSH</span>
       <h3>Push</h3>
       <p>Run straight from hall to hall. Take ammunition from dropped guns, pick one of two weapons at the locker and stay ahead of the hunters.</p>
-      <span class="roster__tag">Main mode</span>
-    </li>
-    <li>
-      <span class="roster__code">DLY</span>
-      <h3>Daily Push</h3>
-      <p>Everyone gets the same route for each local date. Replay it to beat your best score on this PC.</p>
-      <span class="roster__tag">Standard difficulty</span>
-    </li>
-    <li>
-      <span class="roster__code">ARN</span>
-      <h3>Arena</h3>
-      <p>Reach hall 5 in Push to unlock Arena. Tackle a new wave, complete optional goals and pick one of three upgrades for the rest of the run.</p>
-      <span class="roster__tag roster__tag--lock">Solo · Waves</span>
+      <span class="roster__tag roster__tag--lock">Main mode</span>
     </li>
     <li>
       <span class="roster__code">ZMB</span>
       <h3>Zombie</h3>
       <p>Start with a Gale P9 and 500 points at Calder Freight. Repair windows, open doors, switch on the power and buy perks. Jump over the Bloom Tyrant’s shockwave.</p>
-      <span class="roster__tag">Solo</span>
+      <span class="roster__tag roster__tag--lock">Main mode<br>Solo or 2 players</span>
+    </li>
+    <li>
+      <span class="roster__code">OPN</span>
+      <h3>Open world</h3>
+      <p>Roam city blocks, a harbor, forest and a quarry in one connected world. This is a first version: goals and the story come later. In the game it is called <strong>Roaming</strong>.</p>
+      <span class="roster__tag roster__tag--lock">Main mode</span>
+    </li>
+  </ul>
+
+  <h3 class="roster-more">Also in the build</h3>
+  <ul class="roster roster--more">
+    <li>
+      <span class="roster__code">DLY</span>
+      <h4>Daily Push</h4>
+      <p>Everyone gets the same route for each local date. Replay it to beat your best score on this PC.</p>
+      <span class="roster__tag">Standard difficulty</span>
+    </li>
+    <li>
+      <span class="roster__code">ARN</span>
+      <h4>Arena</h4>
+      <p>Reach hall 5 in Push to unlock Arena. Tackle a new wave, complete optional goals and pick one of three upgrades for the rest of the run.</p>
+      <span class="roster__tag">Solo · Waves</span>
     </li>
     <li>
       <span class="roster__code">NET</span>
-      <h3>Private match</h3>
+      <h4>Private match</h4>
       <p>Open <strong>Play › Private multiplayer</strong>, customize your nametag and share a six-character invite. Practice movement, fight a revolver duel to five or survive three waves together. Both players can vote for a rematch after a duel.</p>
       <span class="roster__tag">Online · 2 players</span>
     </li>
     <li>
       <span class="roster__code">CO-OP</span>
-      <h3>Endless co-op</h3>
+      <h4>Endless co-op</h4>
       <p>Choose a route through the city or the woods. Break glass for both players, share weapons and supplies after the first kill, then stand together at exit A or B to continue.</p>
       <span class="roster__tag">Online · 2 players</span>
     </li>
     <li>
       <span class="roster__code">MAP</span>
-      <h3>Route editor</h3>
+      <h4>Route editor</h4>
       <p>Choose three stops and a seed for Push. Or open <strong>Map builder</strong> to lay out your own practice course with ramps, raised decks, cover and targets. Save it on this PC.</p>
       <span class="roster__tag">Local · Solo</span>
     </li>
     <li>
       <span class="roster__code">TRN</span>
-      <h3>Training</h3>
+      <h4>Training</h4>
       <p>Eight standing, jumping and strafing targets and a wall-run lane. F6 reshuffles them.</p>
       <span class="roster__tag">No pressure</span>
     </li>
@@ -342,6 +351,7 @@
       </dl>
     </div>
 
+    <details class="fold rack-fold"><summary>Compare all weapon stats</summary>
     <table class="rack">
       <caption class="sr">Weapon stats from the game files</caption>
       <thead><tr><th scope="col">Weapon</th><th scope="col">Dmg</th><th scope="col">Mag</th><th scope="col">RPM</th></tr></thead>
@@ -356,6 +366,7 @@
         <tr data-id="lmg" data-model="Forge H60"><th scope="row"><button>Heavy automatic</button></th><td>33</td><td>60</td><td><span class="meter" style="--v:.62"></span>536</td></tr>
       </tbody>
     </table>
+    </details>
   </div>
   <div class="fittings">
     <div class="parts"><div class="parts-head"><h3>Attachments</h3><span id="capacity"></span><button id="stock">Remove all</button></div>
@@ -378,15 +389,14 @@
     </div>
   </div>
 
-  <p class="section__intro">These earlier shots show build 0.3.3. For what is new in 0.4.1, see <a href="#briefing">the prototype</a>.</p>
   <div class="shots">
-    <a class="shot shot--wide" href="assets/img/06-takedown.jpg"><img src="assets/img/06-takedown-960.jpg" alt="A takedown in a factory hall" loading="lazy"><span>Takedown</span></a>
-    <a class="shot" href="assets/img/05-city-gallery.jpg"><img src="assets/img/05-city-gallery-960.jpg" alt="Stairs up to the gallery overlooking the city" loading="lazy"><span>City side</span></a>
-    <a class="shot" href="assets/img/03-firefight-garage.jpg"><img src="assets/img/03-firefight-garage-960.jpg" alt="Firefight between delivery vans in the garage" loading="lazy"><span>Garage</span></a>
-    <a class="shot" href="assets/img/04-combat-hall.jpg"><img src="assets/img/04-combat-hall-960.jpg" alt="A large combat hall" loading="lazy"><span>Combat hall</span></a>
-    <a class="shot" href="assets/img/07-training-wall-run.jpg"><img src="assets/img/07-training-wall-run-960.jpg" alt="Training range with the wall-run lane and targets" loading="lazy"><span>Training</span></a>
-    <a class="shot shot--left" href="assets/img/01-title-screen.jpg"><img src="assets/img/01-title-screen-960.jpg" alt="The title screen in the depot" loading="lazy"><span>Title</span></a>
-    <a class="shot shot--wide" href="assets/img/09-loadout.jpg"><img src="assets/img/09-loadout-960.jpg" alt="The loadout screen" loading="lazy"><span>Loadout</span></a>
+    <a class="shot shot--wide" href="assets/img/041-push.webp"><img src="assets/img/041-push-960.webp" alt="A guard flies back down a street after a kick in Push" loading="lazy"><span>Push</span></a>
+    <a class="shot" href="assets/img/041-trap.webp"><img src="assets/img/041-trap-960.webp" alt="A guard hangs in the wall spikes beside a hall door" loading="lazy"><span>Trap kill</span></a>
+    <a class="shot" href="assets/img/041-horde.webp"><img src="assets/img/041-horde-960.webp" alt="Zombies close in at the loading dock gate, which costs 750 points to open" loading="lazy"><span>Zombie</span></a>
+    <a class="shot" href="assets/img/041-wallrun.webp"><img src="assets/img/041-wallrun-960.webp" alt="Wall run along a brick wall, the view tilted" loading="lazy"><span>Wall run</span></a>
+    <a class="shot" href="assets/img/041-pumps.webp"><img src="assets/img/041-pumps-960.webp" alt="A pumping station with tanks and valves, one of the Push halls" loading="lazy"><span>Push hall</span></a>
+    <a class="shot" href="assets/img/041-city.webp"><img src="assets/img/041-city-960.webp" alt="Spruce trees and tents in the forest of the open world" loading="lazy"><span>Open world</span></a>
+    <a class="shot shot--wide" href="assets/img/041-switchyard.webp"><img src="assets/img/041-switchyard-960.webp" alt="A freight switchyard with gantries, one of the Push halls" loading="lazy"><span>Switchyard</span></a>
   </div>
 </section>
 
@@ -435,8 +445,8 @@
         <div><dt>System</dt><dd>Windows 10 or 11 (64-bit). Try the Laptop or Competitive preset under Options › Graphics to reduce GPU load.</dd></div>
         <div><dt>Online</dt><dd>Two players, internet and matching builds. Older clients cannot join. The host can approve guests on a reusable invite. Menus leave play running. If the host leaves, the match ends. Some networks block connections.</dd></div>
         <div><dt>Privacy</dt><dd>Your partner sees your display name and may see your IP address. Share invites privately with someone you trust.</dd></div>
-        <div><dt>LAN</dt><dd>Duels only. Both players need an invite from a separate server on a trusted local network. The connection is unencrypted. Keep the invite key private.</dd></div>
-        <div><dt>Updates</dt><dd>This page requests public release information from GitHub. The game checks once per session. For a manual check, open Patch notes › Check releases. GitHub receives your IP address. On 0.3.5.1 or earlier, run this installer once. From 0.3.5.2, selecting Update downloads and verifies the new installer, closes the game, installs and restarts. Windows may ask for confirmation.</dd></div>
+        <div><dt>LAN</dt><dd><details class="fold"><summary>Direct connection for duels</summary><p>Duels only. Both players need an invite from a separate server on a trusted local network. The connection is unencrypted. Keep the invite key private.</p></details></dd></div>
+        <div><dt>Updates</dt><dd><details class="fold"><summary>How updates work and what GitHub receives</summary><p>This page requests public release information from GitHub. The game checks once per session. For a manual check, open Patch notes › Check releases. GitHub receives your IP address. On 0.3.5.1 or earlier, run this installer once. From 0.3.5.2, selecting Update downloads and verifies the new installer, closes the game, installs and restarts. Windows may ask for confirmation.</p></details></dd></div>
         <div><dt>Before setup</dt><dd>Verify the installer’s SHA-256 before running it. Keep Windows protections enabled.</dd></div>
         <div><dt>Release</dt><dd><a data-release-page href="https://github.com/weewooo/one-more-shift/releases/tag/v0.4.1">Release notes and known issues</a> · <span data-size>436229908</span> bytes <span data-release-status hidden>· Version check unavailable. <a href="https://github.com/weewooo/one-more-shift/releases">See all releases</a></span></dd></div>
         <div><dt>SHA-256</dt><dd><code class="hash">931a4352c284ec0a14926c8d6a25bf9d6571be075180aa706526634a63df1913</code> <button class="copy" type="button" data-copy="931a4352c284ec0a14926c8d6a25bf9d6571be075180aa706526634a63df1913">Copy</button></dd></div>
@@ -486,7 +496,7 @@
 </dialog>
 
 <script src="release.js" defer></script>
-<script src="main.js?v=bench1" defer></script>
+<script src="main.js?v=041" defer></script>
 <script src="catalog.js" defer></script>
 <script src="bench.js" defer></script>
 </body>
